@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Post-transplant monitoring dashboard</h1>
+    <p class="muted">Early detection of bone-marrow graft failure risk with explainable clinical-text analysis.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn" href="/batch">Batch screening</a>
+    <a class="btn btn-primary" href="/assess">+ New assessment</a>
+  </div>
+</div>
+
+<div class="grid grid-4">
+  <div class="card kpi"><span class="kpi-label">Registered patients</span><span class="kpi-value" id="k-patients">–</span><span class="kpi-sub" id="k-patients-sub">&nbsp;</span></div>
+  <div class="card kpi"><span class="kpi-label">Assessments</span><span class="kpi-value" id="k-assess">–</span><span class="kpi-sub">saved to the registry</span></div>
+  <div class="card kpi high"><span class="kpi-label">High-risk patients</span><span class="kpi-value" id="k-high">–</span><span class="kpi-sub">latest assessment ≥ 60%</span></div>
+  <div class="card kpi warn"><span class="kpi-label">Active alerts</span><span class="kpi-value" id="k-alerts">–</span><span class="kpi-sub">high risk or rising ≥ 15 pts</span></div>
+</div>
+
+<div class="grid grid-3" style="margin-top:16px">
+  <div class="card span-2">
+    <div class="card-h"><h3>Alerts</h3><a href="/patients" class="small">All patients →</a></div>
+    <div id="alerts"></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>Deployed model</h3><a href="/models" class="small">Details →</a></div>
+    <div id="model-card"><div class="empty"><span class="spinner"></span></div></div>
+  </div>
+</div>
+
+<div class="grid grid-3" style="margin-top:16px">
+  <div class="card span-2">
+    <div class="card-h"><h3>Recent assessments</h3></div>
+    <div class="table-wrap"><table class="table" id="recent"><thead><tr><th>When</th><th>Patient</th><th>Day</th><th>Model</th><th>Risk</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div id="recent-empty" class="empty" hidden>No assessments saved yet. Run an assessment and click <b>Save to patient</b>.</div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>Latest risk by patient</h3></div>
+    <div class="chart-box" style="height:230px"><canvas id="band-chart"></canvas></div>
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-top:16px">
+  <div class="card">
+    <div class="card-h"><h3>Quick actions</h3></div>
+    <div class="quick">
+      <a href="/assess"><b>Analyse a note</b><span>Paste or dictate a progress note</span></a>
+      <a href="/whatif"><b>What-if simulator</b><span>Explore how factors change risk</span></a>
+      <a href="/batch"><b>Screen a cohort</b><span>Upload a CSV of patients</span></a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>System status</h3></div>
+    <ul class="status-list" id="status"></ul>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(async () => {
+  const { el, pct, num } = GG;
+  let s;
+  try { s = await GG.api("/api/stats"); } catch (e) { GG.toast(e.message, "error"); return; }
+  GG.$("#k-patients").textContent = s.n_patients;
+  GG.$("#k-patients-sub").textContent = `${s.latest_bands.none || 0} not yet assessed`;
+  GG.$("#k-assess").textContent = s.n_assessments;
+  GG.$("#k-high").textContent = s.high_risk_patients;
+  GG.$("#k-alerts").textContent = s.n_alerts;
+
+  const alerts = GG.$("#alerts");
+  if (!s.alerts.length) alerts.append(el("div", { class: "empty", text: "No active alerts. High-risk or rapidly rising assessments will appear here." }));
+  else {
+    const ul = el("ul", { class: "ind-list" });
+    for (const a of s.alerts) {
+      ul.append(el("li", { class: a.probability >= 0.6 ? "high" : "moderate" }, [
+        el("div", {}, [el("div", { class: "t" }, [el("a", { href: `/patients/${a.patient_id}`, text: `${a.mrn}${a.name ? " · " + a.name : ""}` })]),
+          el("div", { class: "d", text: `${a.reasons.join(" · ")} — ${GG.fmtDate(a.at)}` })]),
+        GG.riskBadge(a.probability),
+      ]));
+    }
+    alerts.append(ul);
+  }
+
+  const mc = GG.$("#model-card");
+  if (s.model) {
+    mc.replaceChildren(
+      el("div", { class: "kpi" }, [el("span", { class: "kpi-label", text: s.model.family }), el("span", { class: "kpi-value", style: { fontSize: "1.35rem" }, text: s.model.name }),
+        el("span", { class: "kpi-sub", text: `Input: ${s.model.modality}` })]),
+      el("div", { class: "unc", style: { gridTemplateColumns: "1fr 1fr 1fr" } }, [
+        el("div", {}, [el("b", { text: num(s.model.cv_auc, 3) }), el("span", { text: "CV ROC-AUC" })]),
+        el("div", {}, [el("b", { text: pct(s.model.cv_accuracy, 1) }), el("span", { text: "CV accuracy" })]),
+        el("div", {}, [el("b", { text: num(s.model.cv_f1, 3) }), el("span", { text: "CV F1" })]),
+      ]),
+      el("p", { class: "small muted", text: "Leakage-free early-detection protocol · repeated stratified 5-fold CV." }));
+  } else mc.replaceChildren(el("div", { class: "banner warn", text: "Models not trained yet — run python -m ml.train" }));
+
+  const tb = GG.$("#recent tbody");
+  if (!s.recent.length) GG.$("#recent-empty").hidden = false;
+  for (const r of s.recent) {
+    tb.append(el("tr", {}, [
+      el("td", { text: GG.fmtDate(r.created_at) }),
+      el("td", {}, [el("a", { href: `/patients/${r.patient_id}`, text: r.mrn }), r.name ? el("div", { class: "small muted", text: r.name }) : null]),
+      el("td", { text: r.day_post_tx !== null ? `+${r.day_post_tx}` : "–" }),
+      el("td", { class: "small", text: r.model_name }),
+      el("td", {}, [GG.riskBadge(r.probability, r.label)]),
+      el("td", {}, [el("a", { href: `/report/${r.id}`, class: "small", text: "Report" })]),
+    ]));
+  }
+
+  const drawBands = () => GG.chart(GG.$("#band-chart"), {
+    type: "doughnut",
+    data: { labels: ["High", "Borderline", "Low", "Not assessed"],
+      datasets: [{ data: [s.latest_bands.high || 0, s.latest_bands.borderline || 0, s.latest_bands.low || 0, s.latest_bands.none || 0],
+        backgroundColor: [GG.css("--high"), GG.css("--mid"), GG.css("--low"), GG.css("--border")], borderWidth: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: "62%", plugins: { legend: { position: "bottom" } } },
+  });
+  drawBands();
+  document.addEventListener("gg:theme", drawBands);
+
+  const st = GG.$("#status");
+  const sys = s.system || {};
+  const item = (ok, text) => el("li", {}, [el("span", { class: `dot ${ok === true ? "ok" : ok === "warn" ? "warn" : "off"}` }), text]);
+  if (sys.error) st.append(item(false, sys.error));
+  else {
+    st.append(item(true, `${sys.n_models} deployed models · trained ${GG.fmtDate(sys.trained_at)}`));
+    st.append(item(sys.language_model_error ? false : sys.language_model_loaded ? true : "warn",
+      sys.language_model_error ? `ClinicalBERT unavailable: ${sys.language_model_error}` : `${sys.language_model} ${sys.language_model_loaded ? "loaded" : "loading on first use"}`));
+    st.append(item(sys.llm && sys.llm.enabled ? true : false, sys.llm && sys.llm.enabled ? "Clinical LLM assistant active (extraction, narratives, case Q&A)" : "Clinical LLM assistant not configured — rule-based NLP and template explanations in use"));
+  }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Model Performance{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Model performance &amp; validation</h1>
+    <p class="muted">Base-paper models reproduced and compared with the proposed deep-learning, clinical-language and multimodal models.</p>
+  </div>
+  <div class="head-actions">
+    <div class="seg" id="proto">
+      <button data-p="B" class="active">Early-detection protocol (deployed)</button>
+      <button data-p="A">Base-paper protocol</button>
+    </div>
+  </div>
+</div>
+<div class="banner info" id="proto-desc"></div>
+
+<div class="grid grid-4" id="dataset-kpis"></div>
+
+<div class="card" style="margin-top:16px">
+  <div class="card-h"><h3>Leaderboard</h3><small id="lb-sub"></small></div>
+  <div class="table-wrap"><table class="table" id="leaderboard"></table></div>
+  <p class="small muted" style="margin-top:8px">CV = mean ± std over repeated stratified 5-fold cross-validation (preprocessing refit inside each fold). Hold-out = the paper-style 80/20 split (38 test patients). Bold = best in column. Positive class = adverse outcome (High-Risk).</p>
+</div>
+
+<div class="grid grid-2" style="margin-top:16px">
+  <div class="card">
+    <div class="card-h"><h3>ROC curves (hold-out)</h3></div>
+    <div class="check-list" id="roc-models"></div>
+    <div class="chart-box" style="height:340px"><canvas id="roc"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>Accuracy &amp; ROC-AUC comparison</h3><small id="cmp-sub"></small></div>
+    <div class="chart-box" style="height:380px"><canvas id="compare"></canvas></div>
+  </div>
+</div>
+
+<div class="grid grid-3" style="margin-top:16px">
+  <div class="card">
+    <div class="card-h"><h3>Confusion matrix (hold-out)</h3><select id="cm-model" style="width:auto"></select></div>
+    <div id="cm"></div>
+  </div>
+  <div class="card span-2">
+    <div class="card-h"><h3>Note-only pipeline (hold-out)</h3><small>NLP extraction from the clinical note → model, no structured input</small></div>
+    <div class="table-wrap"><table class="table" id="pipeline"></table></div>
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-top:16px">
+  <div class="card">
+    <div class="card-h"><h3>Global feature importance</h3><select id="imp-model" style="width:auto"></select></div>
+    <div class="chart-box" style="height:420px"><canvas id="importance"></canvas></div>
+    <p class="small muted">Mean |Shapley value| across patients (risk percentage points).</p>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>Clinical NLP extraction quality</h3><small id="nlp-sub"></small></div>
+    <div class="table-wrap" style="max-height:440px"><table class="table" id="nlp"></table></div>
+  </div>
+</div>
+
+<details class="card" style="margin-top:16px">
+  <summary>Tuned hyper-parameters (GridSearchCV, 10-fold)</summary>
+  <div class="table-wrap" style="margin-top:10px"><table class="table" id="params"></table></div>
+</details>
+
+<div class="card" style="margin-top:16px">
+  <h3>Methodology notes</h3>
+  <ul class="small">
+    <li><b>Dataset:</b> UCI Bone Marrow Transplant: Children (187 patients, 85 adverse outcomes). Target = survival status, as in the base paper, used as the graft-outcome risk label.</li>
+    <li><b>Preprocessing (paper §3.2):</b> mean / mode imputation, one-hot encoding with dropped first level, removal of features with |r| &gt; 0.7, standard scaling; plus sentinel handling for “never engrafted” and log-scaled cell doses.</li>
+    <li><b>Why two protocols:</b> <code>survival_time</code> is the follow-up length, which is only known after the outcome (patients who died have short follow-up). The base paper uses it and reaches ~97 % accuracy; the deployed early-detection system excludes it so that predictions only use information available while monitoring a patient.</li>
+    <li><b>Clinical notes:</b> generated from each record with varied templates, synonyms, abbreviations, negations and undocumented fields; they never state the outcome or follow-up length.</li>
+    <li><b>Proposed models:</b> FT-Transformer (feature tokens + Transformer), ClinicalBERT-AttnNet (Bio_ClinicalBERT tokens + attention pooling), GraftFusion-Net (tabular tokens cross-attend to note tokens, gated fusion, modality dropout), GraftGuard-Ensemble (GraftFusion-Net + XGBoost + Random Forest).</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/models.js') }}"></script>
+{% endblock %}

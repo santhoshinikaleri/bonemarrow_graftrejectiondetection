@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}What-if Simulator{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>What-if simulator</h1>
+    <p class="muted">Change clinical factors and watch the predicted risk respond instantly — explore donor selection, graft dose or post-transplant scenarios.</p>
+  </div>
+  <div class="head-actions">
+    <button class="btn" id="btn-load-last">Use last assessment</button>
+    <button class="btn" id="btn-load-high">High-risk sample</button>
+    <button class="btn" id="btn-load-low">Low-risk sample</button>
+    <button class="btn btn-ghost" id="btn-reset">Reset to baseline</button>
+  </div>
+</div>
+
+<div class="card toolbar">
+  <label class="field-inline">Model <select id="model-select"></select></label>
+  <span class="muted small" id="baseline-info">No baseline loaded</span>
+  <span class="spacer"></span>
+  <span class="muted small" id="wi-latency"></span>
+</div>
+
+<div class="whatif-grid">
+  <section class="card">
+    <div class="card-h"><h3>Scenario controls</h3><span class="small muted" id="changed-count">0 changes</span></div>
+    <input type="search" id="ctrl-search" placeholder="Filter factors…  ( / )" style="margin-bottom:8px">
+    <div id="controls"></div>
+  </section>
+  <section class="stack">
+    <div class="card">
+      <div class="compare">
+        <div><div class="small muted">Baseline</div><div class="gauge" id="g-base" style="margin:auto"></div></div>
+        <div><div class="delta" id="delta">–</div><div class="small muted">change</div></div>
+        <div><div class="small muted">Scenario</div><div class="gauge" id="g-scen" style="margin:auto"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="scenario-name" placeholder="Scenario name (e.g. PBSC graft, 10/10 donor)" style="max-width:320px">
+        <button class="btn btn-sm" id="btn-save-scenario">Save scenario</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <h3>Sensitivity curve</h3>
+        <select id="sens-feature" style="width:auto;min-width:220px"></select>
+      </div>
+      <div class="chart-box" style="height:260px"><canvas id="sens-chart"></canvas></div>
+      <p class="small muted">Predicted risk as the selected factor varies while every other factor stays at the current scenario value. Dashed line = High-Risk threshold.</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Saved scenarios</h3></div>
+      <div class="table-wrap"><table class="table" id="scenarios"><thead><tr><th>Scenario</th><th>Risk</th><th class="num">Δ vs baseline</th><th>Changes</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="empty small" id="scenarios-empty">Save scenarios to compare them side by side.</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/whatif.js') }}"></script>
+{% endblock %}

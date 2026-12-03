@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Patient registry</h1>
+    <p class="muted">Longitudinal post-transplant monitoring — every saved assessment builds each patient's risk timeline.</p>
+  </div>
+  <div class="head-actions">
+    <button class="btn btn-primary" id="btn-add">+ Register patient</button>
+  </div>
+</div>
+<div class="card">
+  <div class="filters">
+    <input type="search" id="p-search" placeholder="Search by ID, name or diagnosis…  ( / )">
+    <div class="seg" id="p-band"><button data-band="all" class="active">All</button><button data-band="high">High</button><button data-band="borderline">Borderline</button><button data-band="low">Low</button><button data-band="none">Not assessed</button></div>
+  </div>
+  <div class="table-wrap">
+    <table class="table" id="p-table">
+      <thead><tr><th>Patient</th><th>Age / gender</th><th>Diagnosis</th><th>Transplant</th><th class="num">Assessments</th><th>Latest risk</th><th>Trend</th><th>Last assessed</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="empty" id="p-empty" hidden>No patients yet. Register one, or save an assessment from the <a href="/assess">assessment page</a>.</div>
+</div>
+
+<dialog id="add-modal">
+  <form id="add-form">
+    <div class="modal-h"><h3>Register patient</h3><button type="button" class="btn btn-ghost btn-sm" data-close>✕</button></div>
+    <div class="modal-b form-grid">
+      <div><label class="lbl">Patient ID / MRN *</label><input type="text" name="mrn" required maxlength="64"></div>
+      <div><label class="lbl">Name</label><input type="text" name="name" maxlength="120"></div>
+      <div><label class="lbl">Age</label><input type="number" name="age" step="0.1" min="0"></div>
+      <div><label class="lbl">Gender</label><select name="gender"><option value="">–</option><option>male</option><option>female</option></select></div>
+      <div><label class="lbl">Diagnosis</label><input type="text" name="diagnosis" maxlength="64" placeholder="ALL, AML, CML, lymphoma…"></div>
+      <div><label class="lbl">Transplant date</label><input type="date" name="transplant_date"></div>
+    </div>
+    <div class="modal-f"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn-primary">Register</button></div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>
+(async () => {
+  const { $, $$, el, api, toast } = GG;
+  let all = [], band = "all";
+  async function load() {
+    try { all = await api(`/api/patients`); draw(); } catch (e) { toast(e.message, "error"); }
+  }
+  function draw() {
+    const q = $("#p-search").value.toLowerCase();
+    const list = all.filter((p) => (band === "all" || (p.latest_band || "none") === band) && (!q || `${p.mrn} ${p.name} ${p.diagnosis}`.toLowerCase().includes(q)));
+    $("#p-empty").hidden = all.length > 0;
+    $("#p-table tbody").replaceChildren(...list.map((p) => {
+      let trend = el("span", { class: "muted", text: "–" });
+      if (p.previous_probability !== null && p.latest_probability !== null) {
+        const d = p.latest_probability - p.previous_probability;
+        trend = el("span", { style: { color: d > 0.02 ? GG.css("--high") : d < -0.02 ? GG.css("--low") : GG.css("--muted"), fontWeight: 700 }, text: `${d > 0.02 ? "▲" : d < -0.02 ? "▼" : "▬"} ${(d * 100).toFixed(0)} pts` });
+      }
+      return el("tr", {}, [
+        el("td", {}, [el("a", { href: `/patients/${p.id}`, text: p.mrn }), p.name ? el("div", { class: "small muted", text: p.name }) : null]),
+        el("td", { text: `${p.age ?? "–"}${p.gender ? " · " + p.gender : ""}` }),
+        el("td", { text: p.diagnosis || "–" }),
+        el("td", { text: p.transplant_date || "–" }),
+        el("td", { class: "num", text: p.n_assessments }),
+        el("td", {}, [p.latest_probability !== null ? GG.riskBadge(p.latest_probability, p.latest_label) : GG.badge("not assessed", "neutral")]),
+        el("td", {}, [trend]),
+        el("td", { class: "small", text: p.latest_at ? `${GG.fmtDate(p.latest_at)}${p.latest_day !== null ? " · day +" + p.latest_day : ""}` : "–" }),
+        el("td", {}, [el("a", { class: "btn btn-sm", href: `/assess?patient=${p.id}`, text: "Assess" })]),
+      ]);
+    }));
+  }
+  $("#p-search").addEventListener("input", draw);
+  $("#p-band").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; band = b.dataset.band; $$("#p-band button").forEach((x) => x.classList.toggle("active", x === b)); draw(); });
+  $("#btn-add").addEventListener("click", () => GG.openModal("add-modal"));
+  $("#add-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    try { const p = await api("/api/patients", { method: "POST", body: data }); $("#add-modal").close(); e.target.reset(); toast(`Registered ${p.mrn}.`, "success"); load(); }
+    catch (err) { toast(err.message, "error"); }
+  });
+  load();
+})();
+</script>
+{% endblock %}

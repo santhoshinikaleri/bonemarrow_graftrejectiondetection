@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Report {{ assessment.mrn }}{% endblock %}
+{% block content %}
+<div class="row no-print" style="margin-bottom:12px">
+  <a class="btn" href="/patients/{{ assessment.patient_id }}">← Back to patient</a>
+  <span class="spacer"></span>
+  <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+</div>
+<div class="card">
+  <div class="report-head">
+    <div>
+      <h1>GraftGuard AI · Risk assessment report</h1>
+      <div class="muted small">Assessment #{{ assessment.id }} · {{ assessment.created_at }} UTC</div>
+    </div>
+    <div style="text-align:right">
+      <div><b>{{ assessment.mrn }}</b> {{ assessment.patient_name or '' }}</div>
+      <div class="small muted">{{ assessment.patient_diagnosis or '' }}{% if assessment.day_post_tx is not none %} · Day +{{ assessment.day_post_tx }}{% endif %}</div>
+    </div>
+  </div>
+  <div class="risk-top">
+    <div class="gauge" id="r-gauge"></div>
+    <div>
+      <div class="risk-label" id="r-label"></div>
+      <div class="muted" id="r-model"></div>
+      <div class="unc" id="r-unc"></div>
+      <div id="r-alert"></div>
+      {% if assessment.clinician_comment %}<p><b>Clinician comment:</b> {{ assessment.clinician_comment }}</p>{% endif %}
+    </div>
+  </div>
+</div>
+<div class="grid grid-2" style="margin-top:16px">
+  <div class="card"><h3>Clinical indicators</h3><ul class="ind-list" id="r-ind"></ul></div>
+  <div class="card"><h3>Top contributing factors (Shapley values)</h3>
+    <table class="table" id="r-shap"><thead><tr><th>Factor</th><th>Value</th><th>Source</th><th class="num">Effect</th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+<div class="card" style="margin-top:16px" id="r-note-card">
+  <h3>Clinical note with explanation highlights</h3>
+  <div class="note-view" id="r-note" style="max-height:none"></div>
+  <div class="legend"><span><i style="background:rgba(220,38,38,.5)"></i>raises risk</span><span><i style="background:rgba(37,99,235,.5)"></i>lowers risk</span></div>
+</div>
+<p class="small muted" style="margin-top:12px">Decision-support output of a research prototype; interpret with full clinical context (chimerism, marrow studies, examination).</p>
+<script type="application/json" id="report-data">{{ assessment|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const a = JSON.parse(document.getElementById("report-data").textContent);
+  const r = a.result, { el } = GG;
+  GG.gauge(GG.$("#r-gauge"), r.probability, { threshold: r.threshold });
+  GG.$("#r-label").replaceChildren(el("strong", { text: r.label }), " ", GG.badge(r.band, r.band));
+  GG.$("#r-model").textContent = `${r.model.name} · ${r.model.family}`;
+  const u = r.uncertainty || {};
+  GG.$("#r-unc").replaceChildren(
+    el("div", {}, [el("b", { text: u.consensus_mean !== undefined ? GG.pct(u.consensus_mean) : "–" }), el("span", { text: "consensus" })]),
+    el("div", {}, [el("b", { text: u.consensus_std !== undefined ? "±" + GG.pct(u.consensus_std) : "–" }), el("span", { text: "model spread" })]),
+    el("div", {}, [el("b", { text: u.agreement !== undefined ? GG.pct(u.agreement, 0) : "–" }), el("span", { text: "agreement" })]));
+  if (r.alert) GG.$("#r-alert").replaceChildren(el("div", { class: `banner ${r.alert.level === "critical" ? "error" : "warn"}` }, [el("b", { text: "Clinical alert: " }), r.alert.message]));
+  const ind = GG.$("#r-ind");
+  (r.indicators || []).forEach((i) => ind.append(el("li", { class: i.severity }, [el("div", {}, [el("div", { class: "t", text: i.title }), el("div", { class: "d", text: i.detail })]), GG.badge(i.severity, i.severity === "high" ? "high" : i.severity === "moderate" ? "borderline" : "info")])));
+  if (!(r.indicators || []).length) ind.append(el("li", {}, [el("div", { class: "d", text: "No guideline indicators triggered." })]));
+  const tb = GG.$("#r-shap tbody");
+  ((r.shap || {}).contributions || []).slice(0, 12).forEach((c) => tb.append(el("tr", {}, [el("td", { text: c.label }), el("td", { text: c.display }), el("td", {}, [el("span", { class: `src ${c.source}`, text: c.source })]),
+    el("td", { class: "num", style: { color: c.phi >= 0 ? GG.css("--high") : GG.css("--info") }, text: `${c.phi >= 0 ? "+" : ""}${(c.phi * 100).toFixed(1)} pts` })])));
+  if (a.note) {
+    const ev = r.text_evidence;
+    if (ev) GG.renderNote(GG.$("#r-note"), a.note, ev.spans, "ig");
+    else GG.renderNote(GG.$("#r-note"), a.note, r.entities, "entities");
+  } else GG.$("#r-note-card").hidden = true;
+  if (new URLSearchParams(location.search).get("print") === "1") setTimeout(() => window.print(), 600);
+})();
+</script>
+{% endblock %}

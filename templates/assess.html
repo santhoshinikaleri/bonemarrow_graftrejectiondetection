@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}New Assessment{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Graft-risk assessment</h1>
+    <p class="muted">Paste, type or dictate a post-transplant note and/or fill in the structured record — the analysis updates in real time.</p>
+  </div>
+  <div class="head-actions">
+    <div class="dropdown">
+      <button class="btn" id="btn-sample" aria-haspopup="true">Load sample ▾</button>
+      <div class="menu" id="sample-menu">
+        <button data-risk="high">High-risk example <kbd>Alt+H</kbd></button>
+        <button data-risk="low">Low-risk example <kbd>Alt+L</kbd></button>
+        <button data-risk="random">Random patient</button>
+      </div>
+    </div>
+    <button class="btn btn-ghost" id="btn-clear">Clear all</button>
+  </div>
+</div>
+
+<div class="card toolbar">
+  <label class="field-inline">Model <select id="model-select"></select></label>
+  <label class="switch" title="Re-analyse automatically while you type"><input type="checkbox" id="live-toggle" checked><span></span>Live analysis</label>
+  <label class="switch" id="llm-switch" title="Use the clinical language model to extract variables from free-form notes"><input type="checkbox" id="llm-toggle"><span></span>LLM-assisted extraction</label>
+  <span class="spacer"></span>
+  <span class="muted small" id="latency"></span>
+  <button class="btn btn-primary" id="btn-analyze">Analyze <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+</div>
+
+<div class="assess-grid">
+  <section class="card input-card">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="note" role="tab">Clinical note</button>
+      <button class="tab" data-tab="form" role="tab">Structured record <span class="count" id="form-count">0</span></button>
+    </div>
+    <div class="tab-panel active" id="tab-note">
+      <div class="note-tools">
+        <button class="btn btn-sm" id="btn-dictate" title="Voice dictation (Chrome / Edge)">🎙 Dictate</button>
+        <button class="btn btn-sm" id="btn-autofill">⇢ Auto-fill record from note</button>
+        <span class="spacer"></span>
+        <span class="muted small" id="note-stats">0 words</span>
+      </div>
+      <textarea id="note" spellcheck="true" placeholder="e.g. 12-year-old boy (38 kg) with AML, status post unrelated-donor HSCT. HLA match 9/10 ... Neutrophil engraftment has not been achieved. Developed grade III-IV acute GvHD on day +21 ..."></textarea>
+      <div class="entity-strip" id="entity-strip"></div>
+    </div>
+    <div class="tab-panel" id="tab-form">
+      <p class="muted small">Values entered here override values extracted from the note. Leave unknown fields blank — they are imputed and flagged.</p>
+      <div id="form-fields"></div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="card" id="empty-state">
+      <div class="empty">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 14H7v-2h5zm5-4H7v-2h10zm0-4H7V7h10z"/></svg>
+        <h3>No analysis yet</h3>
+        <p>Load a sample patient, paste a clinical note or fill in the structured record.</p>
+      </div>
+    </div>
+    <div id="busy" class="progress-line" hidden></div>
+    <div id="result-body" class="stack" hidden>
+      <div class="card risk-card">
+        <div class="risk-top">
+          <div class="gauge" id="gauge"></div>
+          <div class="risk-meta">
+            <div class="risk-label" id="risk-label"></div>
+            <div class="muted small" id="risk-model"></div>
+            <div class="unc" id="uncertainty"></div>
+            <div class="small muted" id="completeness-text"></div>
+            <div class="stackbar" id="completeness"></div>
+            <div class="legend">
+              <span><i style="background:var(--info)"></i>from note</span>
+              <span><i style="background:var(--accent)"></i>LLM</span>
+              <span><i style="background:var(--primary)"></i>form</span>
+              <span><i style="background:var(--muted)"></i>derived</span>
+              <span><i style="background:var(--mid)"></i>imputed</span>
+            </div>
+          </div>
+        </div>
+        <div id="warnings"></div>
+        <div class="risk-actions">
+          <button class="btn btn-primary btn-sm" id="btn-save">💾 Save to patient <kbd>Ctrl+S</kbd></button>
+          <button class="btn btn-sm" id="btn-whatif">⚙ What-if analysis</button>
+          <button class="btn btn-sm" id="btn-print">🖨 Print</button>
+          <button class="btn btn-sm" id="btn-copy">⧉ Copy JSON</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Clinical indicators <small>guideline-style graft-failure signals</small></h3></div>
+        <ul class="ind-list" id="indicators"></ul>
+      </div>
+
+      <div class="card" id="shap-card">
+        <div class="card-h"><h3>Why this prediction? <small id="shap-method">Shapley values</small></h3><span class="small muted" id="shap-base"></span></div>
+        <div class="chart-box"><canvas id="shap-chart"></canvas></div>
+      </div>
+
+      <div class="card" id="evidence-card" hidden>
+        <div class="card-h">
+          <h3>Evidence in the clinical note</h3>
+          <div class="seg" id="hl-mode">
+            <button data-mode="ig" class="active">Attribution</button>
+            <button data-mode="attention">Attention</button>
+            <button data-mode="entities">Entities</button>
+          </div>
+        </div>
+        <div class="note-view" id="note-view"></div>
+        <div class="legend" id="hl-legend"></div>
+        <div class="words" id="words">
+          <div><h4>Words raising risk</h4><div class="chips" id="words-up"></div></div>
+          <div><h4>Words lowering risk</h4><div class="chips" id="words-down"></div></div>
+        </div>
+        <h4 style="margin-top:12px" class="muted small">Most influential sentences</h4>
+        <ol class="sentences" id="key-sentences"></ol>
+        <p class="small muted" id="ev-method"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Model consensus <small>all deployed models on this patient</small></h3></div>
+        <div class="chart-box"><canvas id="consensus-chart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>Clinical explanation</h3>
+          <button class="btn btn-sm" id="btn-narrative">✦ Generate explanation</button>
+        </div>
+        <div class="narrative" id="narrative"><p class="muted small">Generates a clinician-facing summary of the prediction.</p></div>
+        <form class="ask" id="ask-form">
+          <input type="text" id="ask-input" placeholder="Ask about this case, e.g. “Which factors most suggest graft failure?”" maxlength="1000">
+          <button class="btn" type="submit">Ask</button>
+        </form>
+        <div id="ask-answers"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog id="save-modal">
+  <form method="dialog" id="save-form">
+    <div class="modal-h"><h3>Save assessment</h3><button type="button" class="btn btn-ghost btn-sm" data-close>✕</button></div>
+    <div class="modal-b">
+      <label class="lbl" for="save-patient">Patient</label>
+      <select id="save-patient"></select>
+      <div class="form-grid" id="new-patient" style="margin-top:10px" hidden>
+        <div><label class="lbl">Patient ID / MRN *</label><input type="text" id="np-mrn" maxlength="64"></div>
+        <div><label class="lbl">Name</label><input type="text" id="np-name" maxlength="120"></div>
+        <div><label class="lbl">Age</label><input type="number" id="np-age" step="0.1" min="0"></div>
+        <div><label class="lbl">Gender</label><select id="np-gender"><option value="">–</option><option>male</option><option>female</option></select></div>
+        <div><label class="lbl">Diagnosis</label><input type="text" id="np-diagnosis" maxlength="64"></div>
+        <div><label class="lbl">Transplant date</label><input type="date" id="np-date"></div>
+      </div>
+      <div class="form-grid" style="margin-top:10px">
+        <div><label class="lbl">Day post-transplant</label><input type="number" id="save-day" min="0" step="1" placeholder="e.g. 28"></div>
+        <div></div>
+        <div class="full"><label class="lbl">Clinician comment</label><textarea id="save-comment" rows="3" maxlength="2000"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-f"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn-primary" id="save-submit">Save</button></div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/assess.js') }}"></script>
+{% endblock %}

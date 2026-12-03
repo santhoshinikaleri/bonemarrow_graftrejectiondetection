@@ -1,0 +1,9 @@
+flask>=3.0
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.1
+torch>=2.3
+transformers>=4.44
+joblib>=1.4
+anthropic>=1.0   # optional: Claude LLM extraction, explanations and case Q&A

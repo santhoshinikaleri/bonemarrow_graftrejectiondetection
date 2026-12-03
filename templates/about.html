@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Early Detection of Bone Marrow Graft Rejection through Explainable Clinical Text Analysis using Large Language Models</h1>
+    <p class="muted">Batch 02 · Department of Information Technology, TKR College of Engineering & Technology</p>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3>Problem</h3>
+    <p>Bone Marrow Transplantation (haematopoietic stem cell transplantation) is life-saving for leukaemia, lymphoma, aplastic anaemia and other blood disorders,
+      but graft failure / rejection and related complications remain major causes of poor outcomes. The early warning signs — delayed engraftment,
+      graft-versus-host disease, relapse, HLA incompatibility — are mostly written in unstructured clinical notes that are slow and error-prone to review manually.</p>
+    <h3>Objectives</h3>
+    <ol>
+      <li>Develop an LLM-based system that analyses unstructured clinical text and identifies early indicators of graft failure risk in real time.</li>
+      <li>Integrate Explainable AI so every prediction comes with the clinical factors and note evidence that drove it.</li>
+    </ol>
+    <h3>What this application adds to the base paper</h3>
+    <p>The base paper (Alawneh &amp; Hasasneh, <i>IAJIT</i> 21(3), 2024) predicts survival after paediatric BMT from 36 structured variables with RF, Bagging,
+      XGBoost, AdaBoost, GB, DT and KNN, reaching 97.37 % accuracy, and names explainable AI and deep learning as future work. GraftGuard AI:</p>
+    <ul>
+      <li>reproduces all seven base-paper models with the paper's preprocessing and GridSearchCV tuning;</li>
+      <li>adds <b>clinical-text understanding</b> with the Bio_ClinicalBERT language model, a rule-based clinical NLP extractor with negation detection and optional <b>generative LLM</b> extraction;</li>
+      <li>proposes deep models — <b>FT-Transformer</b>, <b>ClinicalBERT-AttnNet</b> and the multimodal <b>GraftFusion-Net</b> (cross-attention between structured features and note tokens, gated fusion, modality dropout) — plus an ensemble;</li>
+      <li>provides <b>XAI</b>: Shapley values per prediction, Integrated-Gradients and attention highlighting of the note, guideline-style clinical indicators and model-consensus uncertainty;</li>
+      <li>evaluates honestly with repeated stratified cross-validation and a <b>leakage-free protocol</b> (the paper's <code>survival_time</code> variable is only known after the outcome).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h3>System architecture</h3>
+  <div class="flow" style="margin-top:10px">
+    <div class="step"><b>1 · Input</b>Clinical note (typed, pasted, dictated), structured form or CSV batch</div>
+    <div class="step"><b>2 · Clinical NLP</b>Sentence splitting, NegEx-style negation, entity &amp; variable extraction (rules or generative LLM)</div>
+    <div class="step"><b>3 · Language model</b>Bio_ClinicalBERT contextual token embeddings (frozen)</div>
+    <div class="step"><b>4 · Prediction</b>GraftFusion-Net · FT-Transformer · ClinicalBERT-AttnNet · tree ensembles</div>
+    <div class="step"><b>5 · Explainability</b>Shapley values · Integrated Gradients · attention · clinical indicators · consensus</div>
+    <div class="step"><b>6 · Decision support</b>Risk gauge, narrative, what-if simulation, registry &amp; alerts, reports</div>
+  </div>
+</div>
+
+<div class="banner info" style="margin-top:16px">
+  <b>Disclaimer.</b> GraftGuard AI is an academic clinical decision-support prototype trained on a small public paediatric dataset. The outcome label is
+  transplant survival status (the variable used in the base paper) used as a proxy for graft-outcome risk, and training notes were generated from structured records.
+  It must not be used for clinical decisions without prospective validation on real clinical notes.
+</div>
+{% endblock %}

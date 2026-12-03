@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Batch Screening{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Batch screening</h1>
+    <p class="muted">Upload a CSV of patients (clinical notes, structured variables or both) to triage a whole cohort at once.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn" href="/api/batch/template.csv">⬇ Download CSV template</a>
+  </div>
+</div>
+
+<div class="grid grid-3">
+  <div class="card span-2">
+    <label class="dropzone" id="dropzone" for="file">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 10A7.5 7.5 0 005 8a6 6 0 00.9 12H19a5 5 0 00.4-10zM14 13v4h-4v-4H7l5-5 5 5z"/></svg>
+      <h3 id="drop-title">Drop a CSV here or click to choose</h3>
+      <p class="muted small">Columns: <code>patient_id</code>, <code>note</code> and any of the structured variables (see template). Max 500 rows, 5 MB.</p>
+      <input type="file" id="file" accept=".csv" hidden>
+    </label>
+    <div class="row" style="margin-top:12px">
+      <label class="field-inline">Model <select id="model-select"></select></label>
+      <span class="spacer"></span>
+      <button class="btn btn-primary" id="btn-run" disabled>Run screening</button>
+    </div>
+    <div id="batch-busy" class="progress-line" style="margin-top:10px" hidden></div>
+  </div>
+  <div class="card">
+    <h3>How it works</h3>
+    <ol class="small">
+      <li>Each note is parsed by the clinical NLP extractor (negation-aware).</li>
+      <li>Structured columns override values found in the note.</li>
+      <li>Bio_ClinicalBERT encodes the note; the selected model predicts risk.</li>
+      <li>Guideline indicators flag engraftment failure, severe GvHD, relapse and HLA risk.</li>
+    </ol>
+    <p class="small muted">Results can be filtered, sorted and exported as CSV.</p>
+  </div>
+</div>
+
+<div id="batch-results" hidden>
+  <div class="grid grid-4" style="margin-top:16px">
+    <div class="card kpi"><span class="kpi-label">Patients screened</span><span class="kpi-value" id="s-n">–</span><span class="kpi-sub" id="s-err"></span></div>
+    <div class="card kpi high"><span class="kpi-label">High risk (≥60%)</span><span class="kpi-value" id="s-high">–</span></div>
+    <div class="card kpi warn"><span class="kpi-label">Borderline</span><span class="kpi-value" id="s-mid">–</span></div>
+    <div class="card kpi"><span class="kpi-label">Low risk (≤40%)</span><span class="kpi-value" id="s-low" style="color:var(--low)">–</span></div>
+  </div>
+  <div class="grid grid-3" style="margin-top:16px">
+    <div class="card span-2">
+      <div class="filters">
+        <input type="search" id="b-search" placeholder="Search patient / indicator…">
+        <div class="seg" id="b-band">
+          <button data-band="all" class="active">All</button><button data-band="high">High</button><button data-band="borderline">Borderline</button><button data-band="low">Low</button><button data-band="error">Errors</button>
+        </div>
+        <span class="spacer"></span>
+        <a class="btn btn-sm" id="btn-download">⬇ Export results</a>
+      </div>
+      <div class="table-wrap" style="max-height:560px">
+        <table class="table" id="b-table">
+          <thead><tr>
+            <th class="sortable" data-k="row">#</th><th class="sortable" data-k="patient_id">Patient</th><th class="sortable" data-k="probability">Risk</th>
+            <th class="sortable" data-k="completeness">Completeness</th><th>High-severity indicators</th><th class="num sortable" data-k="fields_from_note">From note</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Risk distribution</h3></div>
+      <div class="chart-box" style="height:300px"><canvas id="b-hist"></canvas></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(async () => {
+  const { $, $$, el, api, toast } = GG;
+  const meta = await GG.meta();
+  if (meta.error) return;
+  GG.fillModelSelect($("#model-select"), meta);
+  let file = null, rows = [], band = "all", sortKey = "probability", sortDir = -1;
+  const dz = $("#dropzone"), input = $("#file");
+  const pick = (f) => {
+    if (!f) return;
+    if (!f.name.toLowerCase().endsWith(".csv")) return toast("Please choose a .csv file.", "error");
+    file = f; $("#drop-title").textContent = `${f.name} · ${(f.size / 1024).toFixed(1)} KB`; $("#btn-run").disabled = false;
+  };
+  input.addEventListener("change", () => pick(input.files[0]));
+  ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("drag"); }));
+  dz.addEventListener("drop", (e) => pick(e.dataTransfer.files[0]));
+
+  $("#btn-run").addEventListener("click", async () => {
+    if (!file) return;
+    const fd = new FormData();
+    fd.append("file", file); fd.append("model", $("#model-select").value);
+    $("#btn-run").disabled = true; $("#batch-busy").hidden = false;
+    const t0 = performance.now();
+    try {
+      const out = await api("/api/batch", { method: "POST", body: fd });
+      rows = out.rows;
+      $("#batch-results").hidden = false;
+      $("#s-n").textContent = out.summary.n;
+      $("#s-err").textContent = `${out.summary.errors} errors · ${((performance.now() - t0) / 1000).toFixed(1)} s${out.summary.truncated ? " · truncated to 500 rows" : ""}`;
+      $("#s-high").textContent = out.summary.high; $("#s-mid").textContent = out.summary.borderline; $("#s-low").textContent = out.summary.low;
+      $("#btn-download").href = `/api/batch/${out.token}.csv`;
+      draw(); hist();
+      toast(`Screened ${out.summary.n} patients.`, "success");
+    } catch (e) { toast(e.message, "error"); } finally { $("#btn-run").disabled = false; $("#batch-busy").hidden = true; }
+  });
+
+  $("#b-band").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; band = b.dataset.band; $$("#b-band button").forEach((x) => x.classList.toggle("active", x === b)); draw(); });
+  $("#b-search").addEventListener("input", draw);
+  $$("#b-table th.sortable").forEach((th) => th.addEventListener("click", () => { sortDir = sortKey === th.dataset.k ? -sortDir : -1; sortKey = th.dataset.k; draw(); }));
+
+  function draw() {
+    const q = $("#b-search").value.toLowerCase();
+    const list = rows.filter((r) => (band === "all" || (band === "error" ? r.error : r.band === band)) &&
+      (!q || `${r.patient_id} ${r.high_indicators.join(" ")}`.toLowerCase().includes(q)))
+      .sort((a, b) => { const x = a[sortKey] ?? -1, y = b[sortKey] ?? -1; return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+    const tb = $("#b-table tbody");
+    tb.replaceChildren(...list.map((r) => el("tr", {}, [
+      el("td", { text: r.row }), el("td", { text: r.patient_id }),
+      el("td", {}, [r.error ? el("span", { class: "badge high", text: "error", title: r.error }) :
+        el("div", { class: "probbar" }, [el("div", { class: "track" }, [el("div", { class: "fill", style: { width: `${r.probability * 100}%`, background: GG.bandColor(r.band) } })]), GG.riskBadge(r.probability, r.label, meta)])]),
+      el("td", { text: r.completeness !== null ? GG.pct(r.completeness, 0) : "–" }),
+      el("td", {}, r.error ? [el("span", { class: "small muted", text: r.error })] : r.high_indicators.map((t) => el("span", { class: "chip", style: { margin: "1px" }, text: t }))),
+      el("td", { class: "num", text: r.fields_from_note }),
+    ])));
+  }
+  function hist() {
+    const bins = Array(10).fill(0);
+    rows.filter((r) => r.probability !== null).forEach((r) => bins[Math.min(9, Math.floor(r.probability * 10))]++);
+    GG.chart($("#b-hist"), { type: "bar",
+      data: { labels: bins.map((_, i) => `${i * 10}–${i * 10 + 10}%`), datasets: [{ data: bins, backgroundColor: bins.map((_, i) => GG.bandColor(GG.band(i / 10 + 0.05, meta))), borderRadius: 4 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: "Patients" }, ticks: { precision: 0 } }, x: { title: { display: true, text: "Predicted risk" } } } } });
+  }
+})();
+</script>
+{% endblock %}

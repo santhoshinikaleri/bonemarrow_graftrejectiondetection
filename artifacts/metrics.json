@@ -1,0 +1,3213 @@
+{
+ "dataset": {
+  "name": "UCI Bone Marrow Transplant: Children",
+  "n_patients": 187,
+  "n_adverse": 85,
+  "n_raw_features": 33,
+  "notes_generated": 187,
+  "max_note_tokens": 320,
+  "truncated_notes": 0
+ },
+ "protocols": {
+  "B": {
+   "info": {
+    "key": "B",
+    "name": "Early-detection protocol",
+    "description": "Leakage-free: survival_time removed. Only information available while the patient is being monitored is used. This protocol powers the real-time application."
+   },
+   "holdout": {
+    "random_forest": {
+     "accuracy": 0.6316,
+     "precision": 0.6667,
+     "recall": 0.3529,
+     "specificity": 0.8571,
+     "f1": 0.4615,
+     "roc_auc": 0.7003,
+     "pr_auc": 0.7116,
+     "mcc": 0.2457,
+     "balanced_accuracy": 0.605,
+     "brier": 0.2209,
+     "confusion": [
+      [
+       18,
+       3
+      ],
+      [
+       11,
+       6
+      ]
+     ]
+    },
+    "bagging": {
+     "accuracy": 0.6579,
+     "precision": 0.6667,
+     "recall": 0.4706,
+     "specificity": 0.8095,
+     "f1": 0.5517,
+     "roc_auc": 0.6667,
+     "pr_auc": 0.6169,
+     "mcc": 0.2996,
+     "balanced_accuracy": 0.6401,
+     "brier": 0.2275,
+     "confusion": [
+      [
+       17,
+       4
+      ],
+      [
+       9,
+       8
+      ]
+     ]
+    },
+    "xgboost": {
+     "accuracy": 0.6316,
+     "precision": 0.6154,
+     "recall": 0.4706,
+     "specificity": 0.7619,
+     "f1": 0.5333,
+     "roc_auc": 0.6975,
+     "pr_auc": 0.6826,
+     "mcc": 0.2437,
+     "balanced_accuracy": 0.6162,
+     "brier": 0.228,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       9,
+       8
+      ]
+     ]
+    },
+    "adaboost": {
+     "accuracy": 0.5789,
+     "precision": 1.0,
+     "recall": 0.0588,
+     "specificity": 1.0,
+     "f1": 0.1111,
+     "roc_auc": 0.6317,
+     "pr_auc": 0.5689,
+     "mcc": 0.1827,
+     "balanced_accuracy": 0.5294,
+     "brier": 0.2351,
+     "confusion": [
+      [
+       21,
+       0
+      ],
+      [
+       16,
+       1
+      ]
+     ]
+    },
+    "gradient_boosting": {
+     "accuracy": 0.6316,
+     "precision": 0.6364,
+     "recall": 0.4118,
+     "specificity": 0.8095,
+     "f1": 0.5,
+     "roc_auc": 0.7143,
+     "pr_auc": 0.6986,
+     "mcc": 0.2426,
+     "balanced_accuracy": 0.6106,
+     "brier": 0.2187,
+     "confusion": [
+      [
+       17,
+       4
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    "decision_tree": {
+     "accuracy": 0.5789,
+     "precision": 1.0,
+     "recall": 0.0588,
+     "specificity": 1.0,
+     "f1": 0.1111,
+     "roc_auc": 0.5294,
+     "pr_auc": 0.4799,
+     "mcc": 0.1827,
+     "balanced_accuracy": 0.5294,
+     "brier": 0.2406,
+     "confusion": [
+      [
+       21,
+       0
+      ],
+      [
+       16,
+       1
+      ]
+     ]
+    },
+    "knn": {
+     "accuracy": 0.6579,
+     "precision": 0.6429,
+     "recall": 0.5294,
+     "specificity": 0.7619,
+     "f1": 0.5806,
+     "roc_auc": 0.6176,
+     "pr_auc": 0.6283,
+     "mcc": 0.3003,
+     "balanced_accuracy": 0.6457,
+     "brier": 0.2632,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       8,
+       9
+      ]
+     ]
+    },
+    "logistic_regression": {
+     "accuracy": 0.6316,
+     "precision": 0.6364,
+     "recall": 0.4118,
+     "specificity": 0.8095,
+     "f1": 0.5,
+     "roc_auc": 0.6639,
+     "pr_auc": 0.671,
+     "mcc": 0.2426,
+     "balanced_accuracy": 0.6106,
+     "brier": 0.2258,
+     "confusion": [
+      [
+       17,
+       4
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    "ft_transformer": {
+     "accuracy": 0.5263,
+     "precision": 0.4667,
+     "recall": 0.4118,
+     "specificity": 0.619,
+     "f1": 0.4375,
+     "roc_auc": 0.619,
+     "pr_auc": 0.5543,
+     "mcc": 0.0313,
+     "balanced_accuracy": 0.5154,
+     "brier": 0.3474,
+     "confusion": [
+      [
+       13,
+       8
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    "clinical_text": {
+     "accuracy": 0.6053,
+     "precision": 0.5833,
+     "recall": 0.4118,
+     "specificity": 0.7619,
+     "f1": 0.4828,
+     "roc_auc": 0.5266,
+     "pr_auc": 0.5209,
+     "mcc": 0.1858,
+     "balanced_accuracy": 0.5868,
+     "brier": 0.2989,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    "graft_fusion": {
+     "accuracy": 0.6053,
+     "precision": 0.5833,
+     "recall": 0.4118,
+     "specificity": 0.7619,
+     "f1": 0.4828,
+     "roc_auc": 0.5182,
+     "pr_auc": 0.5802,
+     "mcc": 0.1858,
+     "balanced_accuracy": 0.5868,
+     "brier": 0.3091,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    "ensemble": {
+     "accuracy": 0.6053,
+     "precision": 0.5833,
+     "recall": 0.4118,
+     "specificity": 0.7619,
+     "f1": 0.4828,
+     "roc_auc": 0.6723,
+     "pr_auc": 0.6563,
+     "mcc": 0.1858,
+     "balanced_accuracy": 0.5868,
+     "brier": 0.2356,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    }
+   },
+   "cv": {
+    "random_forest": {
+     "accuracy": {
+      "mean": 0.7237,
+      "std": 0.0395
+     },
+     "precision": {
+      "mean": 0.8333,
+      "std": 0.1667
+     },
+     "recall": {
+      "mean": 0.5294,
+      "std": 0.0588
+     },
+     "specificity": {
+      "mean": 0.881,
+      "std": 0.119
+     },
+     "f1": {
+      "mean": 0.6325,
+      "std": 0.0075
+     },
+     "roc_auc": {
+      "mean": 0.7171,
+      "std": 0.0196
+     },
+     "pr_auc": {
+      "mean": 0.7584,
+      "std": 0.0162
+     },
+     "mcc": {
+      "mean": 0.4651,
+      "std": 0.1089
+     },
+     "balanced_accuracy": {
+      "mean": 0.7052,
+      "std": 0.0301
+     },
+     "brier": {
+      "mean": 0.2133,
+      "std": 0.0033
+     }
+    },
+    "bagging": {
+     "accuracy": {
+      "mean": 0.6974,
+      "std": 0.0395
+     },
+     "precision": {
+      "mean": 0.6971,
+      "std": 0.0721
+     },
+     "recall": {
+      "mean": 0.5882,
+      "std": 0.0
+     },
+     "specificity": {
+      "mean": 0.7857,
+      "std": 0.0714
+     },
+     "f1": {
+      "mean": 0.6364,
+      "std": 0.0303
+     },
+     "roc_auc": {
+      "mean": 0.7437,
+      "std": 0.021
+     },
+     "pr_auc": {
+      "mean": 0.7659,
+      "std": 0.0061
+     },
+     "mcc": {
+      "mean": 0.3857,
+      "std": 0.0811
+     },
+     "balanced_accuracy": {
+      "mean": 0.687,
+      "std": 0.0357
+     },
+     "brier": {
+      "mean": 0.2144,
+      "std": 0.0053
+     }
+    },
+    "xgboost": {
+     "accuracy": {
+      "mean": 0.75,
+      "std": 0.0132
+     },
+     "precision": {
+      "mean": 0.7596,
+      "std": 0.0096
+     },
+     "recall": {
+      "mean": 0.6471,
+      "std": 0.0588
+     },
+     "specificity": {
+      "mean": 0.8333,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.697,
+      "std": 0.0303
+     },
+     "roc_auc": {
+      "mean": 0.8137,
+      "std": 0.0098
+     },
+     "pr_auc": {
+      "mean": 0.8102,
+      "std": 0.0305
+     },
+     "mcc": {
+      "mean": 0.4929,
+      "std": 0.0261
+     },
+     "balanced_accuracy": {
+      "mean": 0.7402,
+      "std": 0.0175
+     },
+     "brier": {
+      "mean": 0.1728,
+      "std": 0.0097
+     }
+    },
+    "adaboost": {
+     "accuracy": {
+      "mean": 0.6053,
+      "std": 0.0
+     },
+     "precision": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "recall": {
+      "mean": 0.1176,
+      "std": 0.0
+     },
+     "specificity": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "f1": {
+      "mean": 0.2105,
+      "std": 0.0
+     },
+     "roc_auc": {
+      "mean": 0.6625,
+      "std": 0.0224
+     },
+     "pr_auc": {
+      "mean": 0.6689,
+      "std": 0.0308
+     },
+     "mcc": {
+      "mean": 0.262,
+      "std": 0.0
+     },
+     "balanced_accuracy": {
+      "mean": 0.5588,
+      "std": 0.0
+     },
+     "brier": {
+      "mean": 0.2297,
+      "std": 0.0056
+     }
+    },
+    "gradient_boosting": {
+     "accuracy": {
+      "mean": 0.7105,
+      "std": 0.0526
+     },
+     "precision": {
+      "mean": 0.7054,
+      "std": 0.0804
+     },
+     "recall": {
+      "mean": 0.6176,
+      "std": 0.0294
+     },
+     "specificity": {
+      "mean": 0.7857,
+      "std": 0.0714
+     },
+     "f1": {
+      "mean": 0.6579,
+      "std": 0.0518
+     },
+     "roc_auc": {
+      "mean": 0.7577,
+      "std": 0.0154
+     },
+     "pr_auc": {
+      "mean": 0.7725,
+      "std": 0.0251
+     },
+     "mcc": {
+      "mean": 0.4122,
+      "std": 0.1075
+     },
+     "balanced_accuracy": {
+      "mean": 0.7017,
+      "std": 0.0504
+     },
+     "brier": {
+      "mean": 0.1922,
+      "std": 0.0023
+     }
+    },
+    "decision_tree": {
+     "accuracy": {
+      "mean": 0.6053,
+      "std": 0.0
+     },
+     "precision": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "recall": {
+      "mean": 0.1176,
+      "std": 0.0
+     },
+     "specificity": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "f1": {
+      "mean": 0.2105,
+      "std": 0.0
+     },
+     "roc_auc": {
+      "mean": 0.5588,
+      "std": 0.0
+     },
+     "pr_auc": {
+      "mean": 0.5124,
+      "std": 0.0
+     },
+     "mcc": {
+      "mean": 0.262,
+      "std": 0.0
+     },
+     "balanced_accuracy": {
+      "mean": 0.5588,
+      "std": 0.0
+     },
+     "brier": {
+      "mean": 0.2307,
+      "std": 0.0
+     }
+    },
+    "knn": {
+     "accuracy": {
+      "mean": 0.6579,
+      "std": 0.0526
+     },
+     "precision": {
+      "mean": 0.6607,
+      "std": 0.0893
+     },
+     "recall": {
+      "mean": 0.5,
+      "std": 0.0294
+     },
+     "specificity": {
+      "mean": 0.7857,
+      "std": 0.0714
+     },
+     "f1": {
+      "mean": 0.5684,
+      "std": 0.0523
+     },
+     "roc_auc": {
+      "mean": 0.6877,
+      "std": 0.0056
+     },
+     "pr_auc": {
+      "mean": 0.6032,
+      "std": 0.0215
+     },
+     "mcc": {
+      "mean": 0.302,
+      "std": 0.1115
+     },
+     "balanced_accuracy": {
+      "mean": 0.6429,
+      "std": 0.0504
+     },
+     "brier": {
+      "mean": 0.2383,
+      "std": 0.0073
+     }
+    },
+    "logistic_regression": {
+     "accuracy": {
+      "mean": 0.6974,
+      "std": 0.0132
+     },
+     "precision": {
+      "mean": 0.7386,
+      "std": 0.0114
+     },
+     "recall": {
+      "mean": 0.5,
+      "std": 0.0294
+     },
+     "specificity": {
+      "mean": 0.8571,
+      "std": 0.0
+     },
+     "f1": {
+      "mean": 0.5961,
+      "std": 0.0246
+     },
+     "roc_auc": {
+      "mean": 0.6751,
+      "std": 0.0
+     },
+     "pr_auc": {
+      "mean": 0.6779,
+      "std": 0.0217
+     },
+     "mcc": {
+      "mean": 0.3864,
+      "std": 0.0271
+     },
+     "balanced_accuracy": {
+      "mean": 0.6786,
+      "std": 0.0147
+     },
+     "brier": {
+      "mean": 0.2247,
+      "std": 0.0012
+     }
+    },
+    "ft_transformer": {
+     "accuracy": {
+      "mean": 0.5658,
+      "std": 0.0132
+     },
+     "precision": {
+      "mean": 0.5147,
+      "std": 0.0147
+     },
+     "recall": {
+      "mean": 0.5,
+      "std": 0.0294
+     },
+     "specificity": {
+      "mean": 0.619,
+      "std": 0.0
+     },
+     "f1": {
+      "mean": 0.5071,
+      "std": 0.0223
+     },
+     "roc_auc": {
+      "mean": 0.6036,
+      "std": 0.021
+     },
+     "pr_auc": {
+      "mean": 0.6263,
+      "std": 0.0845
+     },
+     "mcc": {
+      "mean": 0.1194,
+      "std": 0.0291
+     },
+     "balanced_accuracy": {
+      "mean": 0.5595,
+      "std": 0.0147
+     },
+     "brier": {
+      "mean": 0.2582,
+      "std": 0.0091
+     }
+    },
+    "clinical_text": {
+     "accuracy": {
+      "mean": 0.5658,
+      "std": 0.0132
+     },
+     "precision": {
+      "mean": 0.5,
+      "std": 0.5
+     },
+     "recall": {
+      "mean": 0.0294,
+      "std": 0.0294
+     },
+     "specificity": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "f1": {
+      "mean": 0.0556,
+      "std": 0.0556
+     },
+     "roc_auc": {
+      "mean": 0.479,
+      "std": 0.0112
+     },
+     "pr_auc": {
+      "mean": 0.5015,
+      "std": 0.0021
+     },
+     "mcc": {
+      "mean": 0.0914,
+      "std": 0.0914
+     },
+     "balanced_accuracy": {
+      "mean": 0.5147,
+      "std": 0.0147
+     },
+     "brier": {
+      "mean": 0.2477,
+      "std": 0.0009
+     }
+    },
+    "graft_fusion": {
+     "accuracy": {
+      "mean": 0.6316,
+      "std": 0.0263
+     },
+     "precision": {
+      "mean": 0.7083,
+      "std": 0.0417
+     },
+     "recall": {
+      "mean": 0.3235,
+      "std": 0.1471
+     },
+     "specificity": {
+      "mean": 0.881,
+      "std": 0.0714
+     },
+     "f1": {
+      "mean": 0.4187,
+      "std": 0.133
+     },
+     "roc_auc": {
+      "mean": 0.7073,
+      "std": 0.0154
+     },
+     "pr_auc": {
+      "mean": 0.7209,
+      "std": 0.0417
+     },
+     "mcc": {
+      "mean": 0.2542,
+      "std": 0.0454
+     },
+     "balanced_accuracy": {
+      "mean": 0.6022,
+      "std": 0.0378
+     },
+     "brier": {
+      "mean": 0.2433,
+      "std": 0.0238
+     }
+    },
+    "ensemble": {
+     "accuracy": {
+      "mean": 0.7368,
+      "std": 0.0
+     },
+     "precision": {
+      "mean": 0.8111,
+      "std": 0.0778
+     },
+     "recall": {
+      "mean": 0.5588,
+      "std": 0.0882
+     },
+     "specificity": {
+      "mean": 0.881,
+      "std": 0.0714
+     },
+     "f1": {
+      "mean": 0.6514,
+      "std": 0.0361
+     },
+     "roc_auc": {
+      "mean": 0.7801,
+      "std": 0.0042
+     },
+     "pr_auc": {
+      "mean": 0.7743,
+      "std": 0.0149
+     },
+     "mcc": {
+      "mean": 0.4796,
+      "std": 0.0151
+     },
+     "balanced_accuracy": {
+      "mean": 0.7199,
+      "std": 0.0084
+     },
+     "brier": {
+      "mean": 0.1966,
+      "std": 0.0012
+     }
+    }
+   },
+   "best_params": {
+    "random_forest": {
+     "max_depth": 3,
+     "max_features": "sqrt",
+     "min_samples_leaf": 1,
+     "min_samples_split": 2,
+     "n_estimators": 100
+    },
+    "bagging": {
+     "estimator__max_depth": 3,
+     "max_features": 0.5,
+     "max_samples": 0.3,
+     "n_estimators": 100
+    },
+    "xgboost": {
+     "learning_rate": 0.03,
+     "max_depth": 2,
+     "n_estimators": 300,
+     "subsample": 0.8
+    },
+    "adaboost": {
+     "learning_rate": 0.1,
+     "n_estimators": 50
+    },
+    "gradient_boosting": {
+     "learning_rate": 0.05,
+     "max_depth": 2,
+     "min_samples_leaf": 1,
+     "n_estimators": 100
+    },
+    "decision_tree": {
+     "criterion": "gini",
+     "max_depth": 1,
+     "min_samples_leaf": 1,
+     "min_samples_split": 2
+    },
+    "knn": {
+     "n_neighbors": 3,
+     "p": 1,
+     "weights": "uniform"
+    },
+    "logistic_regression": {
+     "C": 0.01
+    }
+   },
+   "roc": {
+    "random_forest": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.1429,
+      0.1429,
+      0.2857,
+      0.2857,
+      0.381,
+      0.381,
+      0.5714,
+      0.5714,
+      0.7619,
+      0.7619,
+      0.8571,
+      0.8571,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.2941,
+      0.2941,
+      0.4706,
+      0.4706,
+      0.5882,
+      0.5882,
+      0.7059,
+      0.7059,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "bagging": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0952,
+      0.0952,
+      0.1905,
+      0.1905,
+      0.4286,
+      0.4286,
+      0.4762,
+      0.4762,
+      0.7143,
+      0.7143,
+      0.7619,
+      0.7619,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.0588,
+      0.4118,
+      0.4118,
+      0.4706,
+      0.4706,
+      0.7059,
+      0.7059,
+      0.8235,
+      0.8235,
+      0.8824,
+      0.8824,
+      1.0,
+      1.0
+     ]
+    },
+    "xgboost": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0476,
+      0.0476,
+      0.0952,
+      0.0952,
+      0.1429,
+      0.1429,
+      0.1905,
+      0.1905,
+      0.2857,
+      0.2857,
+      0.3333,
+      0.3333,
+      0.4286,
+      0.4286,
+      0.5238,
+      0.5238,
+      0.8095,
+      0.8095,
+      0.8571,
+      0.8571,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.1765,
+      0.1765,
+      0.2353,
+      0.2353,
+      0.2941,
+      0.2941,
+      0.4118,
+      0.4118,
+      0.4706,
+      0.4706,
+      0.5294,
+      0.5294,
+      0.5882,
+      0.5882,
+      0.8235,
+      0.8235,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "adaboost": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0952,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.3529,
+      1.0
+     ]
+    },
+    "gradient_boosting": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0476,
+      0.0476,
+      0.1429,
+      0.1429,
+      0.1905,
+      0.1905,
+      0.2381,
+      0.2381,
+      0.2857,
+      0.2857,
+      0.4286,
+      0.4286,
+      0.5714,
+      0.5714,
+      0.619,
+      0.619,
+      0.8571,
+      0.8571,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.1765,
+      0.1765,
+      0.2941,
+      0.2941,
+      0.4118,
+      0.4118,
+      0.4706,
+      0.4706,
+      0.5294,
+      0.5294,
+      0.6471,
+      0.6471,
+      0.7647,
+      0.7647,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "decision_tree": {
+     "fpr": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      1.0
+     ]
+    },
+    "knn": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.2381,
+      0.8571,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.2353,
+      0.5294,
+      0.7647,
+      1.0
+     ]
+    },
+    "logistic_regression": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0476,
+      0.0476,
+      0.0952,
+      0.0952,
+      0.1905,
+      0.1905,
+      0.381,
+      0.381,
+      0.5714,
+      0.5714,
+      0.6667,
+      0.6667,
+      0.7143,
+      0.7143,
+      0.9524,
+      0.9524,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.1765,
+      0.1765,
+      0.2353,
+      0.2353,
+      0.3529,
+      0.3529,
+      0.5294,
+      0.5294,
+      0.6471,
+      0.6471,
+      0.7647,
+      0.7647,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "ft_transformer": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.1429,
+      0.1429,
+      0.1905,
+      0.1905,
+      0.2381,
+      0.2381,
+      0.381,
+      0.381,
+      0.4286,
+      0.4286,
+      0.5714,
+      0.5714,
+      0.6667,
+      0.6667,
+      0.8571,
+      0.8571,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.0588,
+      0.2353,
+      0.2353,
+      0.2941,
+      0.2941,
+      0.4118,
+      0.4118,
+      0.5882,
+      0.5882,
+      0.6471,
+      0.6471,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "clinical_text": {
+     "fpr": [
+      0.0,
+      0.0476,
+      0.0476,
+      0.0952,
+      0.0952,
+      0.1429,
+      0.1429,
+      0.2381,
+      0.2381,
+      0.4286,
+      0.4286,
+      0.619,
+      0.619,
+      0.6667,
+      0.6667,
+      0.7619,
+      0.7619,
+      0.9048,
+      0.9048,
+      0.9524,
+      0.9524,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0,
+      0.0588,
+      0.0588,
+      0.2941,
+      0.2941,
+      0.3529,
+      0.3529,
+      0.4706,
+      0.4706,
+      0.5294,
+      0.5294,
+      0.5882,
+      0.5882,
+      0.6471,
+      0.6471,
+      0.7647,
+      0.7647,
+      0.8235,
+      0.8235,
+      1.0,
+      1.0
+     ]
+    },
+    "graft_fusion": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.1429,
+      0.1429,
+      0.2381,
+      0.2381,
+      0.2857,
+      0.2857,
+      0.4762,
+      0.4762,
+      0.8571,
+      0.8571,
+      0.9048,
+      0.9048,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.1765,
+      0.1765,
+      0.2941,
+      0.2941,
+      0.4118,
+      0.4118,
+      0.4706,
+      0.4706,
+      0.5882,
+      0.5882,
+      0.7647,
+      0.7647,
+      1.0,
+      1.0
+     ]
+    },
+    "ensemble": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0952,
+      0.0952,
+      0.1429,
+      0.1429,
+      0.2857,
+      0.2857,
+      0.381,
+      0.381,
+      0.4286,
+      0.4286,
+      0.619,
+      0.619,
+      0.8095,
+      0.8095,
+      0.9048,
+      0.9048,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.1765,
+      0.1765,
+      0.2353,
+      0.2353,
+      0.4118,
+      0.4118,
+      0.4706,
+      0.4706,
+      0.6471,
+      0.6471,
+      0.8235,
+      0.8235,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pipeline": {
+    "nlp_xgboost": {
+     "name": "Note only: NLP extraction -> XGBoost",
+     "accuracy": 0.6316,
+     "precision": 0.6154,
+     "recall": 0.4706,
+     "specificity": 0.7619,
+     "f1": 0.5333,
+     "roc_auc": 0.6975,
+     "pr_auc": 0.6826,
+     "mcc": 0.2437,
+     "balanced_accuracy": 0.6162,
+     "brier": 0.228,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       9,
+       8
+      ]
+     ]
+    },
+    "nlp_ft_transformer": {
+     "name": "Note only: NLP extraction -> FT-Transformer",
+     "accuracy": 0.5263,
+     "precision": 0.4667,
+     "recall": 0.4118,
+     "specificity": 0.619,
+     "f1": 0.4375,
+     "roc_auc": 0.6162,
+     "pr_auc": 0.5533,
+     "mcc": 0.0313,
+     "balanced_accuracy": 0.5154,
+     "brier": 0.3463,
+     "confusion": [
+      [
+       13,
+       8
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    "nlp_graft_fusion": {
+     "name": "Note only: NLP extraction -> GraftFusion-Net",
+     "accuracy": 0.6053,
+     "precision": 0.5833,
+     "recall": 0.4118,
+     "specificity": 0.7619,
+     "f1": 0.4828,
+     "roc_auc": 0.5182,
+     "pr_auc": 0.5802,
+     "mcc": 0.1858,
+     "balanced_accuracy": 0.5868,
+     "brier": 0.3091,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    }
+   },
+   "n_encoded_features": 36,
+   "dropped_correlated": [
+    "ANC_recovery_never",
+    "CD3_to_CD34_ratio",
+    "HLA_group_1=mismatched",
+    "HLA_group_1=one_antigen",
+    "HLA_group_1=two_diffs",
+    "HLA_mismatch=mismatched",
+    "PLT_recovery_never",
+    "acute_GvHD_III_IV=yes",
+    "disease_group=nonmalignant",
+    "recipient_CMV=present",
+    "recipient_body_mass",
+    "stem_cell_source=peripheral_blood",
+    "time_to_acute_GvHD_III_IV_never"
+   ],
+   "holdout_size": 38,
+   "cv_folds": 2
+  },
+  "A": {
+   "info": {
+    "key": "A",
+    "name": "Base-paper protocol",
+    "description": "All 36 clinical variables including follow-up time (survival_time), as in Alawneh & Hasasneh (2024). Comparable to the paper but survival_time leaks the outcome."
+   },
+   "holdout": {
+    "random_forest": {
+     "accuracy": 0.9211,
+     "precision": 1.0,
+     "recall": 0.8235,
+     "specificity": 1.0,
+     "f1": 0.9032,
+     "roc_auc": 0.9608,
+     "pr_auc": 0.9656,
+     "mcc": 0.8489,
+     "balanced_accuracy": 0.9118,
+     "brier": 0.1074,
+     "confusion": [
+      [
+       21,
+       0
+      ],
+      [
+       3,
+       14
+      ]
+     ]
+    },
+    "bagging": {
+     "accuracy": 0.9211,
+     "precision": 1.0,
+     "recall": 0.8235,
+     "specificity": 1.0,
+     "f1": 0.9032,
+     "roc_auc": 0.9748,
+     "pr_auc": 0.9734,
+     "mcc": 0.8489,
+     "balanced_accuracy": 0.9118,
+     "brier": 0.1047,
+     "confusion": [
+      [
+       21,
+       0
+      ],
+      [
+       3,
+       14
+      ]
+     ]
+    },
+    "xgboost": {
+     "accuracy": 0.9211,
+     "precision": 0.9375,
+     "recall": 0.8824,
+     "specificity": 0.9524,
+     "f1": 0.9091,
+     "roc_auc": 0.9636,
+     "pr_auc": 0.9689,
+     "mcc": 0.8406,
+     "balanced_accuracy": 0.9174,
+     "brier": 0.0669,
+     "confusion": [
+      [
+       20,
+       1
+      ],
+      [
+       2,
+       15
+      ]
+     ]
+    },
+    "adaboost": {
+     "accuracy": 0.9211,
+     "precision": 1.0,
+     "recall": 0.8235,
+     "specificity": 1.0,
+     "f1": 0.9032,
+     "roc_auc": 0.9776,
+     "pr_auc": 0.9731,
+     "mcc": 0.8489,
+     "balanced_accuracy": 0.9118,
+     "brier": 0.0716,
+     "confusion": [
+      [
+       21,
+       0
+      ],
+      [
+       3,
+       14
+      ]
+     ]
+    },
+    "gradient_boosting": {
+     "accuracy": 0.9211,
+     "precision": 0.9375,
+     "recall": 0.8824,
+     "specificity": 0.9524,
+     "f1": 0.9091,
+     "roc_auc": 0.9608,
+     "pr_auc": 0.968,
+     "mcc": 0.8406,
+     "balanced_accuracy": 0.9174,
+     "brier": 0.0532,
+     "confusion": [
+      [
+       20,
+       1
+      ],
+      [
+       2,
+       15
+      ]
+     ]
+    },
+    "decision_tree": {
+     "accuracy": 0.9211,
+     "precision": 1.0,
+     "recall": 0.8235,
+     "specificity": 1.0,
+     "f1": 0.9032,
+     "roc_auc": 0.9118,
+     "pr_auc": 0.9025,
+     "mcc": 0.8489,
+     "balanced_accuracy": 0.9118,
+     "brier": 0.0704,
+     "confusion": [
+      [
+       21,
+       0
+      ],
+      [
+       3,
+       14
+      ]
+     ]
+    },
+    "knn": {
+     "accuracy": 0.6842,
+     "precision": 0.6923,
+     "recall": 0.5294,
+     "specificity": 0.8095,
+     "f1": 0.6,
+     "roc_auc": 0.6961,
+     "pr_auc": 0.6409,
+     "mcc": 0.3552,
+     "balanced_accuracy": 0.6695,
+     "brier": 0.2135,
+     "confusion": [
+      [
+       17,
+       4
+      ],
+      [
+       8,
+       9
+      ]
+     ]
+    },
+    "logistic_regression": {
+     "accuracy": 0.8684,
+     "precision": 1.0,
+     "recall": 0.7059,
+     "specificity": 1.0,
+     "f1": 0.8276,
+     "roc_auc": 0.9496,
+     "pr_auc": 0.9453,
+     "mcc": 0.7551,
+     "balanced_accuracy": 0.8529,
+     "brier": 0.1627,
+     "confusion": [
+      [
+       21,
+       0
+      ],
+      [
+       5,
+       12
+      ]
+     ]
+    },
+    "ft_transformer": {
+     "accuracy": 0.7895,
+     "precision": 0.7647,
+     "recall": 0.7647,
+     "specificity": 0.8095,
+     "f1": 0.7647,
+     "roc_auc": 0.8515,
+     "pr_auc": 0.7678,
+     "mcc": 0.5742,
+     "balanced_accuracy": 0.7871,
+     "brier": 0.1514,
+     "confusion": [
+      [
+       17,
+       4
+      ],
+      [
+       4,
+       13
+      ]
+     ]
+    },
+    "clinical_text": {
+     "accuracy": 0.6053,
+     "precision": 0.5833,
+     "recall": 0.4118,
+     "specificity": 0.7619,
+     "f1": 0.4828,
+     "roc_auc": 0.5266,
+     "pr_auc": 0.5209,
+     "mcc": 0.1858,
+     "balanced_accuracy": 0.5868,
+     "brier": 0.2989,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    "graft_fusion": {
+     "accuracy": 0.8421,
+     "precision": 0.7619,
+     "recall": 0.9412,
+     "specificity": 0.7619,
+     "f1": 0.8421,
+     "roc_auc": 0.9804,
+     "pr_auc": 0.9801,
+     "mcc": 0.7031,
+     "balanced_accuracy": 0.8515,
+     "brier": 0.1409,
+     "confusion": [
+      [
+       16,
+       5
+      ],
+      [
+       1,
+       16
+      ]
+     ]
+    },
+    "ensemble": {
+     "accuracy": 0.8947,
+     "precision": 0.8824,
+     "recall": 0.8824,
+     "specificity": 0.9048,
+     "f1": 0.8824,
+     "roc_auc": 0.972,
+     "pr_auc": 0.9729,
+     "mcc": 0.7871,
+     "balanced_accuracy": 0.8936,
+     "brier": 0.0722,
+     "confusion": [
+      [
+       19,
+       2
+      ],
+      [
+       2,
+       15
+      ]
+     ]
+    }
+   },
+   "cv": {
+    "random_forest": {
+     "accuracy": {
+      "mean": 0.9474,
+      "std": 0.0263
+     },
+     "precision": {
+      "mean": 0.9722,
+      "std": 0.0278
+     },
+     "recall": {
+      "mean": 0.9118,
+      "std": 0.0882
+     },
+     "specificity": {
+      "mean": 0.9762,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.9373,
+      "std": 0.0341
+     },
+     "roc_auc": {
+      "mean": 0.9706,
+      "std": 0.0266
+     },
+     "pr_auc": {
+      "mean": 0.9752,
+      "std": 0.0216
+     },
+     "mcc": {
+      "mean": 0.8986,
+      "std": 0.0498
+     },
+     "balanced_accuracy": {
+      "mean": 0.944,
+      "std": 0.0322
+     },
+     "brier": {
+      "mean": 0.1182,
+      "std": 0.011
+     }
+    },
+    "bagging": {
+     "accuracy": {
+      "mean": 0.9211,
+      "std": 0.0263
+     },
+     "precision": {
+      "mean": 0.914,
+      "std": 0.0193
+     },
+     "recall": {
+      "mean": 0.9118,
+      "std": 0.0882
+     },
+     "specificity": {
+      "mean": 0.9286,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.9097,
+      "std": 0.0347
+     },
+     "roc_auc": {
+      "mean": 0.9692,
+      "std": 0.0308
+     },
+     "pr_auc": {
+      "mean": 0.9735,
+      "std": 0.0265
+     },
+     "mcc": {
+      "mean": 0.8445,
+      "std": 0.0552
+     },
+     "balanced_accuracy": {
+      "mean": 0.9202,
+      "std": 0.0322
+     },
+     "brier": {
+      "mean": 0.1075,
+      "std": 0.0136
+     }
+    },
+    "xgboost": {
+     "accuracy": {
+      "mean": 0.8947,
+      "std": 0.0789
+     },
+     "precision": {
+      "mean": 0.8611,
+      "std": 0.0833
+     },
+     "recall": {
+      "mean": 0.9118,
+      "std": 0.0882
+     },
+     "specificity": {
+      "mean": 0.881,
+      "std": 0.0714
+     },
+     "f1": {
+      "mean": 0.8857,
+      "std": 0.0857
+     },
+     "roc_auc": {
+      "mean": 0.9636,
+      "std": 0.0364
+     },
+     "pr_auc": {
+      "mean": 0.959,
+      "std": 0.041
+     },
+     "mcc": {
+      "mean": 0.7894,
+      "std": 0.159
+     },
+     "balanced_accuracy": {
+      "mean": 0.8964,
+      "std": 0.0798
+     },
+     "brier": {
+      "mean": 0.0796,
+      "std": 0.0549
+     }
+    },
+    "adaboost": {
+     "accuracy": {
+      "mean": 0.9342,
+      "std": 0.0395
+     },
+     "precision": {
+      "mean": 0.9667,
+      "std": 0.0333
+     },
+     "recall": {
+      "mean": 0.8824,
+      "std": 0.0588
+     },
+     "specificity": {
+      "mean": 0.9762,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.9223,
+      "std": 0.0473
+     },
+     "roc_auc": {
+      "mean": 0.9699,
+      "std": 0.0301
+     },
+     "pr_auc": {
+      "mean": 0.9533,
+      "std": 0.0467
+     },
+     "mcc": {
+      "mean": 0.8686,
+      "std": 0.0793
+     },
+     "balanced_accuracy": {
+      "mean": 0.9293,
+      "std": 0.0413
+     },
+     "brier": {
+      "mean": 0.0759,
+      "std": 0.0202
+     }
+    },
+    "gradient_boosting": {
+     "accuracy": {
+      "mean": 0.9342,
+      "std": 0.0395
+     },
+     "precision": {
+      "mean": 0.9667,
+      "std": 0.0333
+     },
+     "recall": {
+      "mean": 0.8824,
+      "std": 0.0588
+     },
+     "specificity": {
+      "mean": 0.9762,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.9223,
+      "std": 0.0473
+     },
+     "roc_auc": {
+      "mean": 0.9622,
+      "std": 0.0266
+     },
+     "pr_auc": {
+      "mean": 0.955,
+      "std": 0.0337
+     },
+     "mcc": {
+      "mean": 0.8686,
+      "std": 0.0793
+     },
+     "balanced_accuracy": {
+      "mean": 0.9293,
+      "std": 0.0413
+     },
+     "brier": {
+      "mean": 0.0637,
+      "std": 0.0272
+     }
+    },
+    "decision_tree": {
+     "accuracy": {
+      "mean": 0.9342,
+      "std": 0.0395
+     },
+     "precision": {
+      "mean": 0.9667,
+      "std": 0.0333
+     },
+     "recall": {
+      "mean": 0.8824,
+      "std": 0.0588
+     },
+     "specificity": {
+      "mean": 0.9762,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.9223,
+      "std": 0.0473
+     },
+     "roc_auc": {
+      "mean": 0.9293,
+      "std": 0.0413
+     },
+     "pr_auc": {
+      "mean": 0.9075,
+      "std": 0.06
+     },
+     "mcc": {
+      "mean": 0.8686,
+      "std": 0.0793
+     },
+     "balanced_accuracy": {
+      "mean": 0.9293,
+      "std": 0.0413
+     },
+     "brier": {
+      "mean": 0.0624,
+      "std": 0.0341
+     }
+    },
+    "knn": {
+     "accuracy": {
+      "mean": 0.75,
+      "std": 0.0132
+     },
+     "precision": {
+      "mean": 0.7775,
+      "std": 0.0082
+     },
+     "recall": {
+      "mean": 0.6176,
+      "std": 0.0294
+     },
+     "specificity": {
+      "mean": 0.8571,
+      "std": 0.0
+     },
+     "f1": {
+      "mean": 0.6882,
+      "std": 0.0215
+     },
+     "roc_auc": {
+      "mean": 0.7857,
+      "std": 0.0014
+     },
+     "pr_auc": {
+      "mean": 0.7027,
+      "std": 0.0026
+     },
+     "mcc": {
+      "mean": 0.4933,
+      "std": 0.0265
+     },
+     "balanced_accuracy": {
+      "mean": 0.7374,
+      "std": 0.0147
+     },
+     "brier": {
+      "mean": 0.1842,
+      "std": 0.0088
+     }
+    },
+    "logistic_regression": {
+     "accuracy": {
+      "mean": 0.8289,
+      "std": 0.0132
+     },
+     "precision": {
+      "mean": 0.8619,
+      "std": 0.0048
+     },
+     "recall": {
+      "mean": 0.7353,
+      "std": 0.0294
+     },
+     "specificity": {
+      "mean": 0.9048,
+      "std": 0.0
+     },
+     "f1": {
+      "mean": 0.7933,
+      "std": 0.0192
+     },
+     "roc_auc": {
+      "mean": 0.9272,
+      "std": 0.0084
+     },
+     "pr_auc": {
+      "mean": 0.9236,
+      "std": 0.0024
+     },
+     "mcc": {
+      "mean": 0.6552,
+      "std": 0.0258
+     },
+     "balanced_accuracy": {
+      "mean": 0.82,
+      "std": 0.0147
+     },
+     "brier": {
+      "mean": 0.1745,
+      "std": 0.0021
+     }
+    },
+    "ft_transformer": {
+     "accuracy": {
+      "mean": 0.8553,
+      "std": 0.0395
+     },
+     "precision": {
+      "mean": 0.8099,
+      "std": 0.0322
+     },
+     "recall": {
+      "mean": 0.8824,
+      "std": 0.0588
+     },
+     "specificity": {
+      "mean": 0.8333,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.8444,
+      "std": 0.0444
+     },
+     "roc_auc": {
+      "mean": 0.8894,
+      "std": 0.0518
+     },
+     "pr_auc": {
+      "mean": 0.828,
+      "std": 0.0579
+     },
+     "mcc": {
+      "mean": 0.7121,
+      "std": 0.0817
+     },
+     "balanced_accuracy": {
+      "mean": 0.8578,
+      "std": 0.0413
+     },
+     "brier": {
+      "mean": 0.1379,
+      "std": 0.0394
+     }
+    },
+    "clinical_text": {
+     "accuracy": {
+      "mean": 0.5658,
+      "std": 0.0132
+     },
+     "precision": {
+      "mean": 0.5,
+      "std": 0.5
+     },
+     "recall": {
+      "mean": 0.0294,
+      "std": 0.0294
+     },
+     "specificity": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "f1": {
+      "mean": 0.0556,
+      "std": 0.0556
+     },
+     "roc_auc": {
+      "mean": 0.479,
+      "std": 0.0112
+     },
+     "pr_auc": {
+      "mean": 0.5015,
+      "std": 0.0021
+     },
+     "mcc": {
+      "mean": 0.0914,
+      "std": 0.0914
+     },
+     "balanced_accuracy": {
+      "mean": 0.5147,
+      "std": 0.0147
+     },
+     "brier": {
+      "mean": 0.2477,
+      "std": 0.0009
+     }
+    },
+    "graft_fusion": {
+     "accuracy": {
+      "mean": 0.8553,
+      "std": 0.0395
+     },
+     "precision": {
+      "mean": 0.8099,
+      "std": 0.0322
+     },
+     "recall": {
+      "mean": 0.8824,
+      "std": 0.0588
+     },
+     "specificity": {
+      "mean": 0.8333,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.8444,
+      "std": 0.0444
+     },
+     "roc_auc": {
+      "mean": 0.8754,
+      "std": 0.0658
+     },
+     "pr_auc": {
+      "mean": 0.818,
+      "std": 0.0837
+     },
+     "mcc": {
+      "mean": 0.7121,
+      "std": 0.0817
+     },
+     "balanced_accuracy": {
+      "mean": 0.8578,
+      "std": 0.0413
+     },
+     "brier": {
+      "mean": 0.1376,
+      "std": 0.0449
+     }
+    },
+    "ensemble": {
+     "accuracy": {
+      "mean": 0.8684,
+      "std": 0.0526
+     },
+     "precision": {
+      "mean": 0.8139,
+      "std": 0.0361
+     },
+     "recall": {
+      "mean": 0.9118,
+      "std": 0.0882
+     },
+     "specificity": {
+      "mean": 0.8333,
+      "std": 0.0238
+     },
+     "f1": {
+      "mean": 0.8595,
+      "std": 0.0595
+     },
+     "roc_auc": {
+      "mean": 0.972,
+      "std": 0.0224
+     },
+     "pr_auc": {
+      "mean": 0.973,
+      "std": 0.0209
+     },
+     "mcc": {
+      "mean": 0.742,
+      "std": 0.1116
+     },
+     "balanced_accuracy": {
+      "mean": 0.8725,
+      "std": 0.056
+     },
+     "brier": {
+      "mean": 0.0871,
+      "std": 0.0363
+     }
+    }
+   },
+   "best_params": {
+    "random_forest": {
+     "max_depth": 3,
+     "max_features": "sqrt",
+     "min_samples_leaf": 1,
+     "min_samples_split": 2,
+     "n_estimators": 100
+    },
+    "bagging": {
+     "estimator__max_depth": 3,
+     "max_features": 0.5,
+     "max_samples": 0.3,
+     "n_estimators": 100
+    },
+    "xgboost": {
+     "learning_rate": 0.03,
+     "max_depth": 2,
+     "n_estimators": 300,
+     "subsample": 0.8
+    },
+    "adaboost": {
+     "learning_rate": 0.1,
+     "n_estimators": 50
+    },
+    "gradient_boosting": {
+     "learning_rate": 0.05,
+     "max_depth": 2,
+     "min_samples_leaf": 1,
+     "n_estimators": 100
+    },
+    "decision_tree": {
+     "criterion": "gini",
+     "max_depth": 1,
+     "min_samples_leaf": 1,
+     "min_samples_split": 2
+    },
+    "knn": {
+     "n_neighbors": 3,
+     "p": 1,
+     "weights": "uniform"
+    },
+    "logistic_regression": {
+     "C": 0.01
+    }
+   },
+   "roc": {
+    "random_forest": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.2381,
+      0.2381,
+      0.4286,
+      0.4286,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "bagging": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0476,
+      0.0476,
+      0.1905,
+      0.1905,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.8235,
+      0.8235,
+      0.8824,
+      0.8824,
+      1.0,
+      1.0
+     ]
+    },
+    "xgboost": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.1429,
+      0.1429,
+      0.4762,
+      0.4762,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "adaboost": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0952,
+      0.2381,
+      0.4286,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.1765,
+      0.8235,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "gradient_boosting": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0952,
+      0.0952,
+      0.4286,
+      0.5238,
+      0.619,
+      0.7143,
+      0.8571,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.5882,
+      0.7647,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "decision_tree": {
+     "fpr": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.8235,
+      1.0
+     ]
+    },
+    "knn": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.1905,
+      0.8571,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.1765,
+      0.5294,
+      0.9412,
+      1.0
+     ]
+    },
+    "logistic_regression": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0952,
+      0.0952,
+      0.1905,
+      0.1905,
+      0.2857,
+      0.2857,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.7059,
+      0.7059,
+      0.8235,
+      0.8235,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "ft_transformer": {
+     "fpr": [
+      0.0,
+      0.0476,
+      0.0476,
+      0.0952,
+      0.0952,
+      0.2857,
+      0.2857,
+      0.4762,
+      0.4762,
+      0.6667,
+      0.6667,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0,
+      0.5294,
+      0.5294,
+      0.7647,
+      0.7647,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "clinical_text": {
+     "fpr": [
+      0.0,
+      0.0476,
+      0.0476,
+      0.0952,
+      0.0952,
+      0.1429,
+      0.1429,
+      0.2381,
+      0.2381,
+      0.4286,
+      0.4286,
+      0.619,
+      0.619,
+      0.6667,
+      0.6667,
+      0.7619,
+      0.7619,
+      0.9048,
+      0.9048,
+      0.9524,
+      0.9524,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0,
+      0.0588,
+      0.0588,
+      0.2941,
+      0.2941,
+      0.3529,
+      0.3529,
+      0.4706,
+      0.4706,
+      0.5294,
+      0.5294,
+      0.5882,
+      0.5882,
+      0.6471,
+      0.6471,
+      0.7647,
+      0.7647,
+      0.8235,
+      0.8235,
+      1.0,
+      1.0
+     ]
+    },
+    "graft_fusion": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0952,
+      0.0952,
+      0.2381,
+      0.2381,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    },
+    "ensemble": {
+     "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.1905,
+      0.1905,
+      0.2857,
+      0.2857,
+      1.0
+     ],
+     "tpr": [
+      0.0,
+      0.0588,
+      0.8824,
+      0.8824,
+      0.9412,
+      0.9412,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pipeline": {
+    "nlp_xgboost": {
+     "name": "Note only: NLP extraction -> XGBoost",
+     "accuracy": 0.6053,
+     "precision": 0.75,
+     "recall": 0.1765,
+     "specificity": 0.9524,
+     "f1": 0.2857,
+     "roc_auc": 0.6751,
+     "pr_auc": 0.6278,
+     "mcc": 0.2088,
+     "balanced_accuracy": 0.5644,
+     "brier": 0.3502,
+     "confusion": [
+      [
+       20,
+       1
+      ],
+      [
+       14,
+       3
+      ]
+     ]
+    },
+    "nlp_ft_transformer": {
+     "name": "Note only: NLP extraction -> FT-Transformer",
+     "accuracy": 0.4474,
+     "precision": 0.3889,
+     "recall": 0.4118,
+     "specificity": 0.4762,
+     "f1": 0.4,
+     "roc_auc": 0.4146,
+     "pr_auc": 0.4319,
+     "mcc": -0.1116,
+     "balanced_accuracy": 0.444,
+     "brier": 0.3962,
+     "confusion": [
+      [
+       10,
+       11
+      ],
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    "nlp_graft_fusion": {
+     "name": "Note only: NLP extraction -> GraftFusion-Net",
+     "accuracy": 0.5789,
+     "precision": 0.5714,
+     "recall": 0.2353,
+     "specificity": 0.8571,
+     "f1": 0.3333,
+     "roc_auc": 0.7087,
+     "pr_auc": 0.6239,
+     "mcc": 0.1186,
+     "balanced_accuracy": 0.5462,
+     "brier": 0.4052,
+     "confusion": [
+      [
+       18,
+       3
+      ],
+      [
+       13,
+       4
+      ]
+     ]
+    }
+   },
+   "n_encoded_features": 37,
+   "dropped_correlated": [
+    "ANC_recovery_never",
+    "CD3_to_CD34_ratio",
+    "HLA_group_1=mismatched",
+    "HLA_group_1=one_antigen",
+    "HLA_group_1=two_diffs",
+    "HLA_mismatch=mismatched",
+    "PLT_recovery_never",
+    "acute_GvHD_III_IV=yes",
+    "disease_group=nonmalignant",
+    "recipient_CMV=present",
+    "recipient_body_mass",
+    "stem_cell_source=peripheral_blood",
+    "time_to_acute_GvHD_III_IV_never"
+   ],
+   "holdout_size": 38,
+   "cv_folds": 2
+  }
+ },
+ "paper_reference": {
+  "random_forest": {
+   "accuracy": 0.9737,
+   "roc_auc": 0.9688
+  },
+  "bagging": {
+   "accuracy": 0.9737,
+   "roc_auc": 0.9688
+  },
+  "xgboost": {
+   "accuracy": 0.9474,
+   "roc_auc": 0.946
+  },
+  "adaboost": {
+   "accuracy": 0.9474,
+   "roc_auc": 0.946
+  },
+  "gradient_boosting": {
+   "accuracy": 0.9737,
+   "roc_auc": 0.9688
+  },
+  "decision_tree": {
+   "accuracy": 0.9474,
+   "roc_auc": 0.946
+  },
+  "knn": {
+   "accuracy": 0.7105,
+   "roc_auc": 0.6733
+  }
+ },
+ "catalog": {
+  "random_forest": {
+   "name": "Random Forest",
+   "family": "Base-paper ML",
+   "modality": "structured"
+  },
+  "bagging": {
+   "name": "Bagging (DT)",
+   "family": "Base-paper ML",
+   "modality": "structured"
+  },
+  "xgboost": {
+   "name": "XGBoost",
+   "family": "Base-paper ML",
+   "modality": "structured"
+  },
+  "adaboost": {
+   "name": "AdaBoost",
+   "family": "Base-paper ML",
+   "modality": "structured"
+  },
+  "gradient_boosting": {
+   "name": "Gradient Boosting",
+   "family": "Base-paper ML",
+   "modality": "structured"
+  },
+  "decision_tree": {
+   "name": "Decision Tree",
+   "family": "Base-paper ML",
+   "modality": "structured"
+  },
+  "knn": {
+   "name": "KNN",
+   "family": "Base-paper ML",
+   "modality": "structured"
+  },
+  "logistic_regression": {
+   "name": "Logistic Regression",
+   "family": "Baseline",
+   "modality": "structured"
+  },
+  "ft_transformer": {
+   "name": "FT-Transformer",
+   "family": "Proposed deep learning",
+   "modality": "structured"
+  },
+  "clinical_text": {
+   "name": "ClinicalBERT-AttnNet",
+   "family": "Proposed LLM text model",
+   "modality": "clinical note"
+  },
+  "graft_fusion": {
+   "name": "GraftFusion-Net",
+   "family": "Proposed multimodal deep learning",
+   "modality": "structured + note"
+  },
+  "ensemble": {
+   "name": "GraftGuard-Ensemble",
+   "family": "Proposed ensemble",
+   "modality": "structured + note"
+  }
+ },
+ "nlp_extraction": {
+  "precision": 0.999,
+  "recall": 0.9775,
+  "n_values": 5904,
+  "per_field": {
+   "recipient_age": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "recipient_gender": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "recipient_body_mass": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "recipient_ABO": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "recipient_rh": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "recipient_CMV": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "disease": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "disease_group": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "risk_group": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "tx_post_relapse": {
+    "precision": 1.0,
+    "recall": 0.7487
+   },
+   "donor_age": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "donor_ABO": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "donor_CMV": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "gender_match": {
+    "precision": 1.0,
+    "recall": 0.5722
+   },
+   "ABO_match": {
+    "precision": 0.9946,
+    "recall": 0.9946
+   },
+   "CMV_status": {
+    "precision": 0.9826,
+    "recall": 0.9826
+   },
+   "HLA_match": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "HLA_mismatch": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "antigen": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "allel": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "HLA_group_1": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "stem_cell_source": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "CD34_x1e6_per_kg": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "CD3_x1e8_per_kg": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "CD3_to_CD34_ratio": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "ANC_recovery": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "PLT_recovery": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "acute_GvHD_II_III_IV": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "acute_GvHD_III_IV": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "time_to_acute_GvHD_III_IV": {
+    "precision": 0.9893,
+    "recall": 0.9893
+   },
+   "extensive_chronic_GvHD": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "relapse": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  }
+ },
+ "deployment": {
+  "default_model": "xgboost",
+  "ranking": [
+   "xgboost",
+   "ensemble",
+   "gradient_boosting",
+   "bagging",
+   "random_forest",
+   "graft_fusion",
+   "knn",
+   "logistic_regression",
+   "adaboost",
+   "ft_transformer",
+   "decision_tree",
+   "clinical_text"
+  ],
+  "dropped_correlated": [
+   "ANC_recovery_never",
+   "CD3_to_CD34_ratio",
+   "HLA_group_1=mismatched",
+   "HLA_group_1=one_antigen",
+   "HLA_group_1=two_diffs",
+   "HLA_mismatch=mismatched",
+   "PLT_recovery_never",
+   "acute_GvHD_III_IV=yes",
+   "disease_group=nonmalignant",
+   "recipient_CMV=present",
+   "recipient_body_mass",
+   "stem_cell_source=peripheral_blood",
+   "time_to_acute_GvHD_III_IV_never"
+  ]
+ },
+ "global_importance": {
+  "shap": {
+   "xgboost": [
+    [
+     "relapse",
+     0.12492090105079114
+    ],
+    [
+     "PLT_recovery",
+     0.0849613192025572
+    ],
+    [
+     "ANC_recovery",
+     0.0675229712156579
+    ],
+    [
+     "recipient_age",
+     0.06174060823395848
+    ],
+    [
+     "CD3_x1e8_per_kg",
+     0.04555143059697002
+    ],
+    [
+     "recipient_rh",
+     0.04139315311331302
+    ],
+    [
+     "CD34_x1e6_per_kg",
+     0.04054328873753548
+    ],
+    [
+     "donor_age",
+     0.027509803068824112
+    ],
+    [
+     "time_to_acute_GvHD_III_IV",
+     0.025931454729288816
+    ],
+    [
+     "acute_GvHD_II_III_IV",
+     0.015888301376253366
+    ],
+    [
+     "donor_ABO",
+     0.014127087127417327
+    ],
+    [
+     "risk_group",
+     0.013887934340164065
+    ],
+    [
+     "extensive_chronic_GvHD",
+     0.012960509024560451
+    ],
+    [
+     "antigen",
+     0.006620624614879489
+    ],
+    [
+     "disease",
+     0.006374663487076759
+    ],
+    [
+     "CMV_status",
+     0.006097996048629284
+    ],
+    [
+     "donor_CMV",
+     0.004479995230212808
+    ],
+    [
+     "recipient_gender",
+     0.0017008337192237375
+    ],
+    [
+     "tx_post_relapse",
+     0.001501986850053072
+    ],
+    [
+     "HLA_match",
+     0.0013370601460337638
+    ],
+    [
+     "gender_match",
+     0.0009741456713527442
+    ],
+    [
+     "ABO_match",
+     0.000867020757868886
+    ],
+    [
+     "allel",
+     0.0004868395160883666
+    ],
+    [
+     "recipient_ABO",
+     0.0001860835123807192
+    ],
+    [
+     "recipient_body_mass",
+     0.0
+    ],
+    [
+     "recipient_CMV",
+     0.0
+    ],
+    [
+     "disease_group",
+     0.0
+    ],
+    [
+     "HLA_mismatch",
+     0.0
+    ],
+    [
+     "HLA_group_1",
+     0.0
+    ],
+    [
+     "stem_cell_source",
+     0.0
+    ],
+    [
+     "CD3_to_CD34_ratio",
+     0.0
+    ],
+    [
+     "acute_GvHD_III_IV",
+     0.0
+    ]
+   ],
+   "graft_fusion": [
+    [
+     "relapse",
+     0.02429738137871027
+    ],
+    [
+     "recipient_rh",
+     0.01932295523583889
+    ],
+    [
+     "CD3_x1e8_per_kg",
+     0.018702308274805547
+    ],
+    [
+     "CD34_x1e6_per_kg",
+     0.017544820532202722
+    ],
+    [
+     "PLT_recovery",
+     0.01571345143020153
+    ],
+    [
+     "risk_group",
+     0.015064875595271587
+    ],
+    [
+     "ANC_recovery",
+     0.014772982522845268
+    ],
+    [
+     "recipient_age",
+     0.012873117253184319
+    ],
+    [
+     "ABO_match",
+     0.012787150219082832
+    ],
+    [
+     "donor_age",
+     0.011933448538184167
+    ],
+    [
+     "disease",
+     0.010897876881062984
+    ],
+    [
+     "recipient_ABO",
+     0.010233879648149015
+    ],
+    [
+     "donor_ABO",
+     0.0080962885171175
+    ],
+    [
+     "acute_GvHD_II_III_IV",
+     0.007035401836037636
+    ],
+    [
+     "recipient_gender",
+     0.006886645406484604
+    ],
+    [
+     "antigen",
+     0.006404482759535313
+    ],
+    [
+     "CMV_status",
+     0.005092437192797661
+    ],
+    [
+     "HLA_match",
+     0.004417656175792217
+    ],
+    [
+     "HLA_group_1",
+     0.0043827595189213754
+    ],
+    [
+     "donor_CMV",
+     0.0037085900083184244
+    ],
+    [
+     "time_to_acute_GvHD_III_IV",
+     0.00295387152582407
+    ],
+    [
+     "extensive_chronic_GvHD",
+     0.0028184052556753155
+    ],
+    [
+     "gender_match",
+     0.002627747505903244
+    ],
+    [
+     "allel",
+     0.00210694894194603
+    ],
+    [
+     "tx_post_relapse",
+     0.00177572313696146
+    ],
+    [
+     "stem_cell_source",
+     2.4214386940002446e-09
+    ],
+    [
+     "HLA_mismatch",
+     1.6763806343078614e-09
+    ],
+    [
+     "disease_group",
+     1.6763806343078612e-09
+    ],
+    [
+     "acute_GvHD_III_IV",
+     1.4901161193847657e-09
+    ],
+    [
+     "recipient_body_mass",
+     1.1175870895385744e-09
+    ],
+    [
+     "recipient_CMV",
+     9.313225746154785e-10
+    ],
+    [
+     "CD3_to_CD34_ratio",
+     5.587935447692872e-10
+    ]
+   ]
+  },
+  "rf_native": [
+   [
+    "PLT_recovery",
+    0.15378596253216725
+   ],
+   [
+    "relapse",
+    0.1347258152986001
+   ],
+   [
+    "recipient_age",
+    0.1076778857983242
+   ],
+   [
+    "CD3_x1e8_per_kg",
+    0.10697551805502956
+   ],
+   [
+    "donor_age",
+    0.08271177397835644
+   ],
+   [
+    "CD34_x1e6_per_kg",
+    0.07407332761113478
+   ],
+   [
+    "disease",
+    0.06632315154079631
+   ],
+   [
+    "ANC_recovery",
+    0.04763280665210103
+   ],
+   [
+    "time_to_acute_GvHD_III_IV",
+    0.033008148295373595
+   ],
+   [
+    "risk_group",
+    0.03131228185427882
+   ],
+   [
+    "acute_GvHD_II_III_IV",
+    0.017997395785001705
+   ],
+   [
+    "recipient_rh",
+    0.01674766452917984
+   ],
+   [
+    "CMV_status",
+    0.015965789322366614
+   ],
+   [
+    "tx_post_relapse",
+    0.01490544777447384
+   ],
+   [
+    "extensive_chronic_GvHD",
+    0.014585058888283096
+   ],
+   [
+    "HLA_match",
+    0.013001312303343584
+   ],
+   [
+    "donor_ABO",
+    0.012788420536568451
+   ],
+   [
+    "recipient_ABO",
+    0.01275174837455063
+   ],
+   [
+    "antigen",
+    0.010951279876814874
+   ],
+   [
+    "ABO_match",
+    0.009145179928326782
+   ],
+   [
+    "allel",
+    0.0058299956643876084
+   ],
+   [
+    "gender_match",
+    0.005257056487117594
+   ],
+   [
+    "donor_CMV",
+    0.004898551515391937
+   ],
+   [
+    "HLA_group_1",
+    0.004680268276322407
+   ],
+   [
+    "recipient_gender",
+    0.002268159121709011
+   ]
+  ]
+ },
+ "quick": true,
+ "runtime_seconds": 243.294,
+ "trained_at": "2026-12-03T04:30:25+00:00"
+}

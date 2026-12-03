@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.mrn }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="small"><a href="/patients">← Patients</a></div>
+    <h1>{{ patient.mrn }}{% if patient.name %} · {{ patient.name }}{% endif %}</h1>
+    <p class="muted">{{ patient.age if patient.age is not none else '–' }} y · {{ patient.gender or '–' }} · {{ patient.diagnosis or 'diagnosis not recorded' }}{% if patient.transplant_date %} · transplanted {{ patient.transplant_date }}{% endif %}</p>
+  </div>
+  <div class="head-actions">
+    <button class="btn btn-danger" id="btn-delete">Delete patient</button>
+    <a class="btn btn-primary" href="/assess?patient={{ patient.id }}">+ New assessment</a>
+  </div>
+</div>
+
+<div class="grid grid-3">
+  <div class="card span-2">
+    <div class="card-h"><h3>Risk timeline</h3><small>predicted risk per saved assessment</small></div>
+    <div class="chart-box" style="height:280px"><canvas id="timeline"></canvas></div>
+    <div class="empty small" id="timeline-empty" hidden>No assessments yet.</div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>Current status</h3></div>
+    <div id="status"></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <div class="card-h"><h3>Assessments</h3></div>
+  <div class="table-wrap">
+    <table class="table" id="a-table">
+      <thead><tr><th>Date</th><th>Day</th><th>Model</th><th>Risk</th><th>Note</th><th>Comment</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+<script type="application/json" id="patient-data">{{ patient|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const { $, el, api, toast } = GG;
+  const p = JSON.parse(document.getElementById("patient-data").textContent);
+  const list = p.assessments;
+  const tb = $("#a-table tbody");
+  [...list].reverse().forEach((a) => tb.append(el("tr", {}, [
+    el("td", { text: GG.fmtDate(a.created_at) }), el("td", { text: a.day_post_tx !== null ? `+${a.day_post_tx}` : "–" }),
+    el("td", { class: "small", text: a.model_name }), el("td", {}, [GG.riskBadge(a.probability, a.label)]),
+    el("td", { class: "small muted", text: a.note_preview ? a.note_preview.replace(/\s+/g, " ") + "…" : "–" }),
+    el("td", { class: "small", text: a.clinician_comment || "" }),
+    el("td", {}, [el("a", { class: "btn btn-sm", href: `/report/${a.id}`, text: "Report" }), " ", el("a", { class: "btn btn-sm", href: `/assess?assessment=${a.id}&patient=${p.id}`, text: "Re-open" }), " ",
+      el("button", { class: "btn btn-sm btn-ghost btn-danger", text: "✕", title: "Delete assessment", onclick: async () => {
+        if (!confirm("Delete this assessment?")) return;
+        try { await api(`/api/assessments/${a.id}`, { method: "DELETE" }); location.reload(); } catch (e) { toast(e.message, "error"); } } })]),
+  ])));
+
+  const status = $("#status");
+  if (!list.length) {
+    $("#timeline-empty").hidden = false;
+    status.append(el("div", { class: "empty", text: "Not assessed yet." }));
+  } else {
+    const last = list[list.length - 1], prev = list.length > 1 ? list[list.length - 2] : null;
+    GG.gauge(status.appendChild(el("div", { class: "gauge", style: { margin: "auto" } })), last.probability, {});
+    status.append(el("div", { style: { textAlign: "center" } }, [GG.riskBadge(last.probability, last.label)]));
+    if (prev) {
+      const d = last.probability - prev.probability;
+      status.append(el("p", { class: "small", style: { textAlign: "center", marginTop: "8px", color: d >= 0.15 ? GG.css("--high") : GG.css("--muted") },
+        text: `${d >= 0 ? "▲" : "▼"} ${(Math.abs(d) * 100).toFixed(1)} pts since previous assessment${d >= 0.15 ? " — rising risk alert" : ""}` }));
+    }
+    const draw = () => GG.chart($("#timeline"), {
+      type: "line",
+      data: { labels: list.map((a) => (a.day_post_tx !== null ? `Day +${a.day_post_tx}` : GG.fmtDate(a.created_at))),
+        datasets: [
+          { label: "Predicted risk (%)", data: list.map((a) => +(a.probability * 100).toFixed(1)), borderColor: GG.css("--primary"), backgroundColor: "transparent", tension: 0.3,
+            pointRadius: 5, pointBackgroundColor: list.map((a) => GG.bandColor(GG.band(a.probability))) },
+          { label: "High-Risk threshold", data: list.map(() => 50), borderColor: GG.css("--high"), borderDash: [6, 4], pointRadius: 0 },
+        ] },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, title: { display: true, text: "Risk (%)" } } } },
+    });
+    draw();
+    document.addEventListener("gg:theme", draw);
+  }
+  $("#btn-delete").addEventListener("click", async () => {
+    if (!confirm(`Delete ${p.mrn} and all ${list.length} assessments? This cannot be undone.`)) return;
+    try { await api(`/api/patients/${p.id}`, { method: "DELETE" }); location.href = "/patients"; } catch (e) { toast(e.message, "error"); }
+  });
+})();
+</script>
+{% endblock %}

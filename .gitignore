@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+
+instance/*.db
+instance/*.sqlite*
+
+artifacts/cache/
+
+Updated_BTech_Project_Master_Prompt_v5.docx
